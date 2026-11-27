@@ -1,0 +1,462 @@
+CREATE DATABASE PROJECT_2;
+
+
+USE PROJECT_2;
+
+
+CREATE TABLE CUSTOMER(
+    CUSTOMER_ID INT PRIMARY KEY AUTO_INCREMENT,
+    FIRST_NAME VARCHAR(100),
+    LAST_NAME VARCHAR(100),
+    EMAIL VARCHAR(100),
+    REG_DATE DATE
+);
+
+
+INSERT INTO CUSTOMER
+	(CUSTOMER_ID, FIRST_NAME, LAST_NAME, EMAIL, REG_DATE) VALUES
+	(1, 'Rahul', 'Sharma', 'rahul@gmail.com', '2025-01-15'),
+	(2, 'Priya', 'Patel', 'priya@gmail.com', '2025-02-20'),
+	(3, 'Amit', 'Verma', 'amit@gmail.com', '2025-03-10'),
+	(4, 'Neha', 'Shah', 'neha@gmail.com', '2025-04-05'),
+	(5, 'Karan', 'Mehta', 'karan@gmail.com', '2025-05-12'),
+	(6, 'Sneha', 'Joshi', 'sneha@gmail.com', '2025-06-18'),
+	(7, 'Vikas', 'Reddy', 'vikas@gmail.com', '2025-07-22'),
+	(8, 'Pooja', 'Desai', 'pooja@gmail.com', '2025-08-14'),
+	(9, 'Arjun', 'Singh', 'arjun@gmail.com', '2025-09-01'),
+	(10, 'Riya', 'Trivedi', 'riya@gmail.com', '2025-10-11');
+
+
+
+CREATE TABLE ORDERS(
+    ORDER_ID INT PRIMARY KEY AUTO_INCREMENT,
+    CUSTOMER_ID INT NOT NULL,
+    ORDER_DATE DATE,
+    TOTAL_AMOUNT FLOAT NOT NULL ,
+    FOREIGN KEY (CUSTOMER_ID)
+    REFERENCES CUSTOMER(CUSTOMER_ID)
+);
+
+
+INSERT INTO ORDERS
+	(ORDER_ID, CUSTOMER_ID, ORDER_DATE, TOTAL_AMOUNT) VALUES
+	(101, 1, '2025-02-01', 15000),
+	(102, 2, '2025-02-05', 25000),
+	(103, 3, '2025-02-10', 12000),
+	(104, 4, '2025-02-15', 35000),
+	(105, 5, '2025-02-20', 18000),
+	(106, 1, '2025-03-01', 22000),
+	(107, 2, '2025-03-05', 30000),
+	(108, 6, '2025-03-10', 45000),
+	(109, 7, '2025-03-15', 16000),
+	(110, 3, '2025-03-20', 28000),
+	(111, 8, '2025-04-01', 19000),
+	(112, 4, '2025-04-05', 32000),
+	(113, 5, '2025-04-10', 14000),
+	(114, 6, '2025-04-15', 27000),
+	(115, 7, '2025-04-20', 38000);
+
+
+
+
+CREATE TABLE EMPLOYEES(
+    EMP_ID INT PRIMARY KEY AUTO_INCREMENT,
+    FIRST_NAME VARCHAR(100),
+    LAST_NAME VARCHAR(100),
+    DEPARTMENT VARCHAR(50),
+    HIRE_DATE DATE,
+    SALARY FLOAT 
+);
+
+
+INSERT INTO EMPLOYEES
+	(EMP_ID, FIRST_NAME, LAST_NAME, DEPARTMENT, HIRE_DATE, SALARY) VALUES
+	(1001, 'Aarav', 'Sharma', 'IT', '2022-01-10', 55000),
+	(1002, 'Isha', 'Patel', 'HR', '2021-03-15', 42000),
+	(1003, 'Rohan', 'Mehta', 'Finance', '2020-06-20', 65000),
+	(1004, 'Ananya', 'Shah', 'IT', '2023-02-05', 48000),
+	(1005, 'Dev', 'Verma', 'Marketing', '2022-08-12', 38000),
+	(1006, 'Meera', 'Joshi', 'HR', '2024-01-18', 35000),
+	(1007, 'Kabir', 'Desai', 'IT', '2019-11-25', 75000),
+	(1008, 'Diya', 'Reddy', 'Finance', '2021-07-30', 58000),
+	(1009, 'Yash', 'Singh', 'Marketing', '2023-05-14', 40000),
+	(1010, 'Kiara', 'Trivedi', 'Sales', '2020-09-22', 52000);
+
+
+
+1.   
+	SELECT C.CUSTOMER_ID , C.FIRST_NAME , C.LAST_NAME , O.ORDER_ID , O.ORDER_DATE , O.TOTAL_AMOUNT FROM CUSTOMER AS C
+    -> INNER JOIN
+    -> ORDERS AS O
+    -> ON C.CUSTOMER_ID = O.CUSTOMER_ID;
++-------------+------------+-----------+----------+------------+--------------+
+| CUSTOMER_ID | FIRST_NAME | LAST_NAME | ORDER_ID | ORDER_DATE | TOTAL_AMOUNT |
++-------------+------------+-----------+----------+------------+--------------+
+|           1 | Rahul      | Sharma    |      101 | 2025-02-01 |        15000 |
+|           2 | Priya      | Patel     |      102 | 2025-02-05 |        25000 |
+|           3 | Amit       | Verma     |      103 | 2025-02-10 |        12000 |
+|           4 | Neha       | Shah      |      104 | 2025-02-15 |        35000 |
+|           5 | Karan      | Mehta     |      105 | 2025-02-20 |        18000 |
+|           1 | Rahul      | Sharma    |      106 | 2025-03-01 |        22000 |
+|           2 | Priya      | Patel     |      107 | 2025-03-05 |        30000 |
+|           6 | Sneha      | Joshi     |      108 | 2025-03-10 |        45000 |
+|           7 | Vikas      | Reddy     |      109 | 2025-03-15 |        16000 |
+|           3 | Amit       | Verma     |      110 | 2025-03-20 |        28000 |
+|           8 | Pooja      | Desai     |      111 | 2025-04-01 |        19000 |
+|           4 | Neha       | Shah      |      112 | 2025-04-05 |        32000 |
+|           5 | Karan      | Mehta     |      113 | 2025-04-10 |        14000 |
+|           6 | Sneha      | Joshi     |      114 | 2025-04-15 |        27000 |
+|           7 | Vikas      | Reddy     |      115 | 2025-04-20 |        38000 |
++-------------+------------+-----------+----------+------------+--------------+
+
+
+2. 	
+	 SELECT C.CUSTOMER_ID , C.FIRST_NAME , C.LAST_NAME , O.ORDER_ID , O.ORDER_DATE , O.TOTAL_AMOUNT FROM CUSTOMER AS C
+    -> LEFT JOIN
+    -> ORDERS AS O
+    -> ON C.CUSTOMER_ID = O.CUSTOMER_ID;
++-------------+------------+-----------+----------+------------+--------------+
+| CUSTOMER_ID | FIRST_NAME | LAST_NAME | ORDER_ID | ORDER_DATE | TOTAL_AMOUNT |
++-------------+------------+-----------+----------+------------+--------------+
+|           1 | Rahul      | Sharma    |      101 | 2025-02-01 |        15000 |
+|           1 | Rahul      | Sharma    |      106 | 2025-03-01 |        22000 |
+|           2 | Priya      | Patel     |      102 | 2025-02-05 |        25000 |
+|           2 | Priya      | Patel     |      107 | 2025-03-05 |        30000 |
+|           3 | Amit       | Verma     |      103 | 2025-02-10 |        12000 |
+|           3 | Amit       | Verma     |      110 | 2025-03-20 |        28000 |
+|           4 | Neha       | Shah      |      104 | 2025-02-15 |        35000 |
+|           4 | Neha       | Shah      |      112 | 2025-04-05 |        32000 |
+|           5 | Karan      | Mehta     |      105 | 2025-02-20 |        18000 |
+|           5 | Karan      | Mehta     |      113 | 2025-04-10 |        14000 |
+|           6 | Sneha      | Joshi     |      108 | 2025-03-10 |        45000 |
+|           6 | Sneha      | Joshi     |      114 | 2025-04-15 |        27000 |
+|           7 | Vikas      | Reddy     |      109 | 2025-03-15 |        16000 |
+|           7 | Vikas      | Reddy     |      115 | 2025-04-20 |        38000 |
+|           8 | Pooja      | Desai     |      111 | 2025-04-01 |        19000 |
+|           9 | Arjun      | Singh     |     NULL | NULL       |         NULL |
+|          10 | Riya       | Trivedi   |     NULL | NULL       |         NULL |
++-------------+------------+-----------+----------+------------+--------------+
+
+
+
+3. 
+		SELECT C.CUSTOMER_ID , C.FIRST_NAME , C.LAST_NAME , O.ORDER_ID , O.ORDER_DATE , O.TOTAL_AMOUNT FROM CUSTOMER AS C
+    -> RIGHT JOIN
+    -> ORDERS AS O
+    -> ON C.CUSTOMER_ID = O.CUSTOMER_ID;
++-------------+------------+-----------+----------+------------+--------------+
+| CUSTOMER_ID | FIRST_NAME | LAST_NAME | ORDER_ID | ORDER_DATE | TOTAL_AMOUNT |
++-------------+------------+-----------+----------+------------+--------------+
+|           1 | Rahul      | Sharma    |      101 | 2025-02-01 |        15000 |
+|           2 | Priya      | Patel     |      102 | 2025-02-05 |        25000 |
+|           3 | Amit       | Verma     |      103 | 2025-02-10 |        12000 |
+|           4 | Neha       | Shah      |      104 | 2025-02-15 |        35000 |
+|           5 | Karan      | Mehta     |      105 | 2025-02-20 |        18000 |
+|           1 | Rahul      | Sharma    |      106 | 2025-03-01 |        22000 |
+|           2 | Priya      | Patel     |      107 | 2025-03-05 |        30000 |
+|           6 | Sneha      | Joshi     |      108 | 2025-03-10 |        45000 |
+|           7 | Vikas      | Reddy     |      109 | 2025-03-15 |        16000 |
+|           3 | Amit       | Verma     |      110 | 2025-03-20 |        28000 |
+|           8 | Pooja      | Desai     |      111 | 2025-04-01 |        19000 |
+|           4 | Neha       | Shah      |      112 | 2025-04-05 |        32000 |
+|           5 | Karan      | Mehta     |      113 | 2025-04-10 |        14000 |
+|           6 | Sneha      | Joshi     |      114 | 2025-04-15 |        27000 |
+|           7 | Vikas      | Reddy     |      115 | 2025-04-20 |        38000 |
++-------------+------------+-----------+----------+------------+--------------+
+
+
+4. 	
+
+	| CUSTOMER_ID | FIRST_NAME | LAST_NAME | ORDER_ID | ORDER_DATE | TOTAL_AMOUNT |
++-------------+------------+-----------+----------+------------+--------------+
+|           1 | Rahul      | Sharma    |      101 | 2025-02-01 |        15000 |
+|           1 | Rahul      | Sharma    |      106 | 2025-03-01 |        22000 |
+|           2 | Priya      | Patel     |      102 | 2025-02-05 |        25000 |
+|           2 | Priya      | Patel     |      107 | 2025-03-05 |        30000 |
+|           3 | Amit       | Verma     |      103 | 2025-02-10 |        12000 |
+|           3 | Amit       | Verma     |      110 | 2025-03-20 |        28000 |
+|           4 | Neha       | Shah      |      104 | 2025-02-15 |        35000 |
+|           4 | Neha       | Shah      |      112 | 2025-04-05 |        32000 |
+|           5 | Karan      | Mehta     |      105 | 2025-02-20 |        18000 |
+|           5 | Karan      | Mehta     |      113 | 2025-04-10 |        14000 |
+|           6 | Sneha      | Joshi     |      108 | 2025-03-10 |        45000 |
+|           6 | Sneha      | Joshi     |      114 | 2025-04-15 |        27000 |
+|           7 | Vikas      | Reddy     |      109 | 2025-03-15 |        16000 |
+|           7 | Vikas      | Reddy     |      115 | 2025-04-20 |        38000 |
+|           8 | Pooja      | Desai     |      111 | 2025-04-01 |        19000 |
+|           9 | Arjun      | Singh     |     NULL | NULL       |         NULL |
+|          10 | Riya       | Trivedi   |     NULL | NULL       |         NULL |
+
+
+
+
+5. 
+	SELECT C.FIRST_NAME , C.LAST_NAME , C.EMAIL , O.TOTAL_AMOUNT FROM ORDERS AS O
+    -> JOIN
+    -> CUSTOMER AS C
+    -> ON C.CUSTOMER_ID = O.CUSTOMER_ID
+    -> WHERE  O.TOTAL_AMOUNT > (SELECT AVG(TOTAL_AMOUNT) FROM ORDERS);
++------------+-----------+-----------------+--------------+
+| FIRST_NAME | LAST_NAME | EMAIL           | TOTAL_AMOUNT |
++------------+-----------+-----------------+--------------+
+| Neha       | Shah      | neha@gmail.com  |        35000 |
+| Priya      | Patel     | priya@gmail.com |        30000 |
+| Sneha      | Joshi     | sneha@gmail.com |        45000 |
+| Amit       | Verma     | amit@gmail.com  |        28000 |
+| Neha       | Shah      | neha@gmail.com  |        32000 |
+| Sneha      | Joshi     | sneha@gmail.com |        27000 |
+| Vikas      | Reddy     | vikas@gmail.com |        38000 |
++------------+-----------+-----------------+--------------+
+
+
+6. 
+		 SELECT * FROM EMPLOYEES WHERE SALARY > (SELECT AVG(SALARY) FROM EMPLOYEES);
++--------+------------+-----------+------------+------------+--------+
+| EMP_ID | FIRST_NAME | LAST_NAME | DEPARTMENT | HIRE_DATE  | SALARY |
++--------+------------+-----------+------------+------------+--------+
+|   1001 | Aarav      | Sharma    | IT         | 2022-01-10 |  55000 |
+|   1003 | Rohan      | Mehta     | Finance    | 2020-06-20 |  65000 |
+|   1007 | Kabir      | Desai     | IT         | 2019-11-25 |  75000 |
+|   1008 | Diya       | Reddy     | Finance    | 2021-07-30 |  58000 |
+|   1010 | Kiara      | Trivedi   | Sales      | 2020-09-22 |  52000 |
+
+
+
+7. 
+		 SELECT YEAR(ORDER_DATE) AS YEAR, MONTH(ORDER_DATE) AS MONTH FROM ORDERS;
++------+-------+
+| YEAR | MONTH |
++------+-------+
+| 2025 |     2 |
+| 2025 |     2 |
+| 2025 |     2 |
+| 2025 |     2 |
+| 2025 |     2 |
+| 2025 |     3 |
+| 2025 |     3 |
+| 2025 |     3 |
+| 2025 |     3 |
+| 2025 |     3 |
+| 2025 |     4 |
+| 2025 |     4 |
+| 2025 |     4 |
+| 2025 |     4 |
+| 2025 |     4 |
++------+-------+
+
+
+8. 	
+	SELECT ORDER_DATE , CURRENT_DATE(), DATEDIFF(CURRENT_DATE() , ORDER_DATE) AS "DAY DIFFRENCE"FROM ORDERS;
++------------+----------------+---------------+
+| ORDER_DATE | CURRENT_DATE() | DAY DIFFRENCE |
++------------+----------------+---------------+
+| 2025-02-01 | 2026-11-27     |           664 |
+| 2025-02-05 | 2026-11-27     |           660 |
+| 2025-02-10 | 2026-11-27     |           655 |
+| 2025-02-15 | 2026-11-27     |           650 |
+| 2025-02-20 | 2026-11-27     |           645 |
+| 2025-03-01 | 2026-11-27     |           636 |
+| 2025-03-05 | 2026-11-27     |           632 |
+| 2025-03-10 | 2026-11-27     |           627 |
+| 2025-03-15 | 2026-11-27     |           622 |
+| 2025-03-20 | 2026-11-27     |           617 |
+| 2025-04-01 | 2026-11-27     |           605 |
+| 2025-04-05 | 2026-11-27     |           601 |
+| 2025-04-10 | 2026-11-27     |           596 |
+| 2025-04-15 | 2026-11-27     |           591 |
+| 2025-04-20 | 2026-11-27     |           586 |
+
+
+9.
+	SELECT ORDER_DATE , DATE_FORMAT(ORDER_DATE , "%D-%M-%Y") AS FORMATED FROM ORDERS;
++------------+--------------------+
+| ORDER_DATE | FORMATED           |
++------------+--------------------+
+| 2025-02-01 | 1st-February-2025  |
+| 2025-02-05 | 5th-February-2025  |
+| 2025-02-10 | 10th-February-2025 |
+| 2025-02-15 | 15th-February-2025 |
+| 2025-02-20 | 20th-February-2025 |
+| 2025-03-01 | 1st-March-2025     |
+| 2025-03-05 | 5th-March-2025     |
+| 2025-03-10 | 10th-March-2025    |
+| 2025-03-15 | 15th-March-2025    |
+| 2025-03-20 | 20th-March-2025    |
+| 2025-04-01 | 1st-April-2025     |
+| 2025-04-05 | 5th-April-2025     |
+| 2025-04-10 | 10th-April-2025    |
+| 2025-04-15 | 15th-April-2025    |
+| 2025-04-20 | 20th-April-2025    |
++------------+--------------------+
+15 rows in set (0.005 sec)
+
+
+10. 
+		SELECT FIRST_NAME , LAST_NAME , CONCAT(FIRST_NAME ,LAST_NAME) AS "FULL NAME" FROM EMPLOYEES;
++------------+-----------+--------------+
+| FIRST_NAME | LAST_NAME | FULL NAME    |
++------------+-----------+--------------+
+| Aarav      | Sharma    | AaravSharma  |
+| Isha       | Patel     | IshaPatel    |
+| Rohan      | Mehta     | RohanMehta   |
+| Ananya     | Shah      | AnanyaShah   |
+| Dev        | Verma     | DevVerma     |
+| Meera      | Joshi     | MeeraJoshi   |
+| Kabir      | Desai     | KabirDesai   |
+| Diya       | Reddy     | DiyaReddy    |
+| Yash       | Singh     | YashSingh    |
+| Kiara      | Trivedi   | KiaraTrivedi |
++------------+-----------+--------------+
+10 rows in set (0.189 sec)
+
+
+
+11.
+	UPDATE EMPLOYEES
+    -> SET FIRST_NAME ="KESHAV"
+    -> WHERE FIRST_NAME = "KIARA";
+Query OK, 1 row affected (0.247 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+
+12. 
+	 SELECT UPPER(FIRST_NAME) , LOWER(LAST_NAME) FROM CUSTOMER;
++-------------------+------------------+
+| UPPER(FIRST_NAME) | LOWER(LAST_NAME) |
++-------------------+------------------+
+| RAHUL             | sharma           |
+| PRIYA             | patel            |
+| AMIT              | verma            |
+| NEHA              | shah             |
+| KARAN             | mehta            |
+| SNEHA             | joshi            |
+| VIKAS             | reddy            |
+| POOJA             | desai            |
+| ARJUN             | singh            |
+| RIYA              | trivedi          |
++-------------------+------------------+
+10 rows in set (0.175 sec)
+
+
+13. 
+		SELECT TRIM(EMAIL) FROM CUSTOMER;
++-----------------+
+| TRIM(EMAIL)     |
++-----------------+
+| rahul@gmail.com |
+| priya@gmail.com |
+| amit@gmail.com  |
+| neha@gmail.com  |
+| karan@gmail.com |
+| sneha@gmail.com |
+| vikas@gmail.com |
+| pooja@gmail.com |
+| arjun@gmail.com |
+| riya@gmail.com  |
++-----------------+
+10 rows in set (0.173 sec)
+
+
+
+14. 
+		 SELECT ORDER_DATE, TOTAL_AMOUNT , SUM(TOTAL_AMOUNT) OVER(ORDER BY ORDER_DATE) AS RUNNING_TOTAL FROM ORDERS;
++------------+--------------+---------------+
+| ORDER_DATE | TOTAL_AMOUNT | RUNNING_TOTAL |
++------------+--------------+---------------+
+| 2025-02-01 |        15000 |         15000 |
+| 2025-02-05 |        25000 |         40000 |
+| 2025-02-10 |        12000 |         52000 |
+| 2025-02-15 |        35000 |         87000 |
+| 2025-02-20 |        18000 |        105000 |
+| 2025-03-01 |        22000 |        127000 |
+| 2025-03-05 |        30000 |        157000 |
+| 2025-03-10 |        45000 |        202000 |
+| 2025-03-15 |        16000 |        218000 |
+| 2025-03-20 |        28000 |        246000 |
+| 2025-04-01 |        19000 |        265000 |
+| 2025-04-05 |        32000 |        297000 |
+| 2025-04-10 |        14000 |        311000 |
+| 2025-04-15 |        27000 |        338000 |
+| 2025-04-20 |        38000 |        376000 |
++------------+--------------+---------------+
+15 rows in set (0.010 sec)
+
+
+
+
+15. 
+	+--------------+------+
+| TOTAL_AMOUNT | RANK |
++--------------+------+
+|        45000 |    1 |
+|        38000 |    2 |
+|        35000 |    3 |
+|        32000 |    4 |
+|        30000 |    5 |
+|        28000 |    6 |
+|        27000 |    7 |
+|        25000 |    8 |
+|        22000 |    9 |
+|        19000 |   10 |
+|        18000 |   11 |
+|        16000 |   12 |
+|        15000 |   13 |
+|        14000 |   14 |
+|        12000 |   15 |
++--------------+------+
+	15 rows in set (0.007 sec)
+
+
+
+16. 
+	SELECT ORDER_ID , TOTAL_AMOUNT , CASE
+    -> WHEN TOTAL_AMOUNT >= 10000 THEN "10%"
+    -> WHEN TOTAL_AMOUNT >= 5000 THEN "5%"
+    -> WHEN TOTAL_AMOUNT >= 2000 THEN "2.5%"
+    -> ELSE "NONE"
+    -> END AS DISCOUNT
+    -> FROM ORDERS;
+ +----------+--------------+----------+
+| ORDER_ID | TOTAL_AMOUNT | DISCOUNT |
++----------+--------------+----------+
+|      101 |        15000 | 10%      |
+|      102 |        25000 | 10%      |
+|      103 |        12000 | 10%      |
+|      104 |         6000 | 5%       |
+|      105 |         1200 | NONE     |
+|      106 |        22000 | 10%      |
+|      107 |        30000 | 10%      |
+|      108 |        45000 | 10%      |
+|      109 |        16000 | 10%      |
+|      110 |        28000 | 10%      |
+|      111 |        19000 | 10%      |
+|      112 |        32000 | 10%      |
+|      113 |        14000 | 10%      |
+|      114 |         4500 | 2.5%     |
+|      115 |        38000 | 10%      |
++----------+--------------+----------+
+
+
+17. 
+
+	SELECT EMP_ID ,FIRST_NAME , LAST_NAME ,  SALARY, CASE
+    -> WHEN SALARY >=60000 THEN "HIGH"
+    -> WHEN SALARY >=45000 THEN "MEDIUM" 
+    -> ELSE "LOW"
+    -> END AS "SALARY LEVEL"
+    -> FROM EMPLOYEES;
++--------+------------+-----------+--------+--------------+
+| EMP_ID | FIRST_NAME | LAST_NAME | SALARY | SALARY LEVEL |
++--------+------------+-----------+--------+--------------+
+|   1001 | Aarav      | Sharma    |  55000 | MEDIUM       |
+|   1002 | Isha       | Patel     |  42000 | LOW          |
+|   1003 | Rohan      | Mehta     |  65000 | HIGH         |
+|   1004 | Ananya     | Shah      |  48000 | MEDIUM       |
+|   1005 | Dev        | Verma     |  38000 | LOW          |
+|   1006 | Meera      | Joshi     |  35000 | LOW          |
+|   1007 | Kabir      | Desai     |  75000 | HIGH         |
+|   1008 | Diya       | Reddy     |  58000 | MEDIUM       |
+|   1009 | Yash       | Singh     |  40000 | LOW          |
+|   1010 | KESHAV     | Trivedi   |  52000 | MEDIUM       |
++--------+------------+-----------+--------+--------------+
+10 rows in set (0.011 sec)
