@@ -1,0 +1,502 @@
+CREATE DATABASE FINAL_PROJECT;
+
+USE FINAL_PROJECT;
+
+
+
+	CREATE TABLE DEPARTMENTS(
+    DEPT_ID INT PRIMARY KEY,
+    DEP_NAME VARCHAR(100)
+);
+	INSERT INTO DEPARTMENTS (DEPT_ID, DEP_NAME) VALUES
+(101, 'Computer Science'),
+(102, 'Mathematics'),
+(103, 'Physics'),
+(104, 'Business Administration'),
+(105, 'Electronics');
+
+----------------------------------------------------------------
+
+	CREATE TABLE STUDENTS(
+    STUDENT_ID INT PRIMARY KEY,
+    FIRST_NAME VARCHAR(100),
+    LAST_NAME VARCHAR(100),
+    EMAIL VARCHAR (150),
+    BIRTH_DATE DATE,
+    ENROLL_DATE DATE
+);
+
+	INSERT INTO STUDENTS (STUDENT_ID, FIRST_NAMR, LAST_NAME, EMAIL, BIRTH_DATE, ENROLL_DATE) VALUES
+(1001, 'Aarav',  'Patel',   'aarav.patel@example.com',   '2003-01-15', '2022-06-14'),
+(1002, 'Diya',   'Shah',    'diya.shah@example.com',     '2002-03-22', '2022-07-03'),
+(1003, 'Rohan',  'Mehta',   'rohan.mehta@example.com',   '2003-05-10', '2022-07-19'),
+(1004, 'Ananya', 'Joshi',   'ananya.joshi@example.com',  '2002-08-30', '2022-08-08'),
+(1005, 'Vivaan', 'Desai',   'vivaan.desai@example.com',  '2003-11-05', '2022-09-12'),
+(1006, 'Isha',   'Trivedi', 'isha.trivedi@example.com',  '2002-12-18', '2023-01-16'),
+(1007, 'Kabir',  'Sharma',  'kabir.sharma@example.com',  '2003-02-27', '2023-03-07'),
+(1008, 'Meera',  'Vyas',    'meera.vyas@example.com',    '2004-04-09', '2023-06-21'),
+(1009, 'Arjun',  'Rathod',  'arjun.rathod@example.com',  '2003-06-14', '2023-08-14'),
+(1010, 'Sara',   'Khan',    'sara.khan@example.com',     '2002-09-21', '2023-09-25'),
+(1011, 'Yash',   'Gohil',   'yash.gohil@example.com',    '2003-10-03', '2023-11-09')
+
+----------------------------------------------------------------
+
+	CREATE TABLE INSTRUCTOR(
+    INSTRUCTOR_ID INT PRIMARY KEY,
+    FIRST_NAME VARCHAR(100),
+    LAST_NAME VARCHAR(100),
+    EMAIL VARCHAR (150),
+    DEPT_ID INT,
+    SALARY INT ,
+    FOREIGN KEY (DEPT_ID)
+    REFERENCES DEPARTMENTS(DEPT_ID)
+);
+	
+	INSERT INTO INSTRUCTOR (INSTRUCTOR_ID, FIRST_NAME, LAST_NAME, EMAIL, DEPT_ID, SALARY) VALUES
+(1,  'Rajesh',  'Kumar',   'rajesh.kumar@example.com',   101, 85000),
+(2,  'Sunita',  'Verma',   'sunita.verma@example.com',   101, 78000),
+(3,  'Amit',    'Singh',   'amit.singh@example.com',     102, 72000),
+(4,  'Kavita',  'Nair',    'kavita.nair@example.com',    102, 70000),
+(5,  'Vikram',  'Rao',     'vikram.rao@example.com',     103, 75000),
+(6,  'Neelam',  'Gupta',   'neelam.gupta@example.com',   103, 68000),
+
+----------------------------------------------------------------
+
+	CREATE TABLE COURSES(
+    COURSE_ID INT PRIMARY KEY,
+    C_NAME VARCHAR(100),
+    DEPT_ID INT ,
+    CREDITS INT ,
+    FOREIGN KEY (DEPT_ID)
+    REFERENCES DEPARTMENTS(DEPT_ID)
+);
+	INSERT INTO COURSES (COURSE_ID, C_NAME, DEPT_ID, CREDITS) VALUES
+(1, 'Introduction to SQL',        101, 3),
+(2, 'Data Structures',            101, 4),
+(3, 'Calculus I',                 102, 4),
+(4, 'Principles of Management',   104, 3),
+(5, 'Digital Electronics',        105, 3);
+
+----------------------------------------------------------------
+
+
+	CREATE TABLE ENROLLMENTS(
+    ENROLL_ID INT PRIMARY KEY,
+    STUDENT_ID INT , 
+    COURSE_ID INT ,
+    ENROLL_DATE DATE,
+    FOREIGN KEY (STUDENT_ID)
+    REFERENCES STUDENTS(STUDENT_ID),
+    FOREIGN KEY (COURSE_ID)
+    REFERENCES COURSES(COURSE_ID) 
+);
+
+	INSERT INTO ENROLLMENTS (ENROLL_ID, STUDENT_ID, COURSE_ID, ENROLL_DATE) VALUES
+(1001, 1001, 1, '2022-06-14'),
+(1002, 1002, 1, '2022-07-03'),
+(1003, 1003, 2, '2022-07-19'),
+(1004, 1004, 2, '2022-08-08'),
+(1005, 1005, 3, '2022-09-12'),
+(1006, 1006, 1, '2023-01-16'),
+(1007, 1007, 2, '2023-03-07'),
+(1008, 1008, 4, '2023-06-21'),
+(1009, 1009, 5, '2023-08-14'),
+(1010, 1010, 1, '2023-09-25'),
+(1011, 1011, 3, '2023-11-09'),
+----------------------------------------------------------------
+=======================================================================================================
+
+
+2.
+	SELECT STUDENT_ID , FIRST_NAME , LAST_NAME , ENROLL_DATE FROM STUDENTS WHERE YEAR(ENROLL_DATE) > 2022;
++------------+------------+-----------+-------------+
+| STUDENT_ID | FIRST_NAME | LAST_NAME | ENROLL_DATE |
++------------+------------+-----------+-------------+
+|       1006 | Isha       | Trivedi   | 2023-01-16  |
+|       1007 | Kabir      | Sharma    | 2023-03-07  |
+|       1008 | Meera      | Vyas      | 2023-06-21  |
+|       1009 | Arjun      | Rathod    | 2023-08-14  |
+|       1010 | Sara       | Khan      | 2023-09-25  |
+|       1011 | Yash       | Gohil     | 2023-11-09  |
+|       1012 | Riya       | Parmar    | 2024-01-22  |
+|       1013 | Dev        | Chauhan   | 2024-02-13  |
+|       1014 | Priya      | Solanki   | 2024-04-05  |
+
+====================================================================================================
+3.
+
+	 SELECT C.COURSE_ID ,C.C_NAME , D.DEP_NAME FROM COURSES AS C
+    -> JOIN
+    -> DEPARTMENTS AS D
+    -> ON D.DEPT_ID = C.DEPT_ID
+    -> WHERE D.DEP_NAME ="Mathematics" LIMIT 5;
++-----------+----------------------------+-------------+
+| COURSE_ID | C_NAME                     | DEP_NAME    |
++-----------+----------------------------+-------------+
+|         3 | Calculus I                 | Mathematics |
+|         8 | Linear Algebra             | Mathematics |
+|         9 | Probability and Statistics | Mathematics |
++-----------+----------------------------+-------------+
+3 rows in set (0.006 sec)
+====================================================================================================
+4.
+	SELECT C.C_NAME , COUNT(E.STUDENT_ID) FROM ENROLLMENTS AS E
+    -> JOIN
+    -> COURSES AS C
+    -> ON C.COURSE_ID = E.COURSE_ID
+    -> GROUP BY C.C_NAME
+    -> HAVING COUNT(E.STUDENT_ID) > 5;
++---------------------+---------------------+
+| C_NAME              | COUNT(E.STUDENT_ID) |
++---------------------+---------------------+
+| Introduction to SQL |                   6 |
++---------------------+---------------------+
+====================================================================================================
+
+5.
+	SELECT Student_ID, First_Name, Last_Name
+    -> FROM Students
+    -> WHERE Student_ID IN (
+    ->     SELECT Student_ID
+    ->     FROM Enrollments E
+    ->     JOIN Courses C ON E.Course_ID = C.Course_ID
+    ->     WHERE C.C_Name = 'Introduction to SQL'
+    -> )
+    -> AND Student_ID IN (
+    ->     SELECT Student_ID
+    ->     FROM Enrollments E
+    ->     JOIN Courses C ON E.Course_ID = C.Course_ID
+    ->     WHERE C.C_Name = 'Data Structures'
+    -> );
++------------+------------+-----------+
+| Student_ID | First_Name | Last_Name |
++------------+------------+-----------+
+|       1001 | Aarav      | Patel     |
+|       1006 | Isha       | Trivedi   |
+|       1003 | Rohan      | Mehta     |
+|       1017 | Karan      | Dave      |
++------------+------------+-----------+
+4 rows in set (0.033 sec)
+	
+	
+====================================================================================================
+
+6.
+	SELECT Student_ID, First_Name, Last_Name
+    -> FROM Students
+    -> WHERE Student_ID IN (
+    ->     SELECT Student_ID
+    ->     FROM Enrollments E
+    ->     JOIN Courses C ON E.Course_ID = C.Course_ID
+    ->     WHERE C.C_Name = 'Introduction to SQL'
+    -> )
+    -> OR Student_ID IN (
+    ->     SELECT Student_ID
+    ->     FROM Enrollments E
+    ->     JOIN Courses C ON E.Course_ID = C.Course_ID
+    ->     WHERE C.C_Name = 'Data Structures'
+    -> );
++------------+------------+-----------+
+| Student_ID | First_Name | Last_Name |
++------------+------------+-----------+
+|       1001 | Aarav      | Patel     |
+|       1002 | Diya       | Shah      |
+|       1003 | Rohan      | Mehta     |
+|       1004 | Ananya     | Joshi     |
+|       1006 | Isha       | Trivedi   |
+|       1007 | Kabir      | Sharma    |
+|       1010 | Sara       | Khan      |
+|       1012 | Riya       | Parmar    |
+|       1015 | Harsh      | Bhatt     |
+|       1017 | Karan      | Dave      |
+|       1020 | Tanvi      | Pandya    |
++------------+------------+-----------+
+11 rows in set (0.024 sec)
+
+====================================================================================================
+
+7. 
+
+	SELECT C_NAME , AVG(CREDITS) FROM COURSES GROUP BY C_NAME;
++-----------------------------+--------------+
+| C_NAME                      | AVG(CREDITS) |
++-----------------------------+--------------+
+| Introduction to SQL         |       3.0000 |
+| Data Structures             |       4.0000 |
+| Calculus I                  |       4.0000 |
+| Principles of Management    |       3.0000 |
+| Digital Electronics         |       3.0000 |
+| Database Management Systems |       4.0000 |
+| Operating Systems           |       4.0000 |
+| Linear Algebra              |       3.0000 |
+| Probability and Statistics  |       4.0000 |
+| Classical Mechanics         |       4.0000 |
+| Marketing Fundamentals      |       3.0000 |
+| Microprocessors             |       4.0000 |
++-----------------------------+--------------+
+12 rows in set (0.009 sec)
+
+====================================================================================================
+
+8. 
+
+	 SELECT I.INSTRUCTOR_ID ,I.FIRST_NAME ,I.LAST_NAME ,D.DEP_NAME , MAX(I.SALARY) OVER(PARTITION BY D.DEP_NAME) AS MAXIMUM_SALARY FROM INSTRUCTOR AS I
+    -> JOIN
+    -> DEPARTMENTS AS D
+    -> ON I.DEPT_ID = D.DEPT_ID
+    -> WHERE D.DEP_NAME ="COMPUTER SCIENCE";
++---------------+------------+-----------+------------------+----------------+
+| INSTRUCTOR_ID | FIRST_NAME | LAST_NAME | DEP_NAME         | MAXIMUM_SALARY |
++---------------+------------+-----------+------------------+----------------+
+|             1 | Rajesh     | Kumar     | Computer Science |          85000 |
+|             2 | Sunita     | Verma     | Computer Science |          85000 |
++---------------+------------+-----------+------------------+----------------+
+2 rows in set (0.015 sec)
+
+====================================================================================================
+
+9.
+
+	SELECT D.DEP_NAME , COUNT(E.STUDENT_ID) FROM DEPARTMENTS AS D
+    -> LEFT JOIN COURSES AS C
+    -> ON C.DEPT_ID = D.DEPT_ID
+    -> LEFT JOIN ENROLLMENTS AS E
+    -> ON C.COURSE_ID = E.COURSE_ID
+    -> GROUP BY D.DEP_NAME;
++-------------------------+---------------------+
+| DEP_NAME                | COUNT(E.STUDENT_ID) |
++-------------------------+---------------------+
+| Computer Science        |                  19 |
+| Mathematics             |                   3 |
+| Physics                 |                   1 |
+| Business Administration |                   3 |
+| Electronics             |                   5 |
++-------------------------+---------------------+
+5 rows in set (0.199 sec)
+
+====================================================================================================
+
+10.
+
+	 SELECT S.FIRST_NAME ,S.LAST_NAME ,C.C_NAME FROM STUDENTS AS S
+    -> INNER JOIN ENROLLMENTS AS E
+    -> ON E.STUDENT_ID = S.STUDENT_ID
+    -> INNER JOIN COURSES AS C
+    -> ON C.COURSE_ID = E.COURSE_ID
+    -> ORDER BY C.C_NAME;
++------------+-----------+-----------------------------+
+| FIRST_NAME | LAST_NAME | C_NAME                      |
++------------+-----------+-----------------------------+
+| Vivaan     | Desai     | Calculus I                  |
+| Yash       | Gohil     | Calculus I                  |
+| Neha       | Jadeja    | Calculus I                  |
+| Arjun      | Rathod    | Classical Mechanics         |
+| Aarav      | Patel     | Data Structures             |
+| Rohan      | Mehta     | Data Structures             |
+| Ananya     | Joshi     | Data Structures             |
+| Isha       | Trivedi   | Data Structures             |
+| Kabir      | Sharma    | Data Structures             |
+| Riya       | Parmar    | Data Structures             |
+| Karan      | Dave      | Data Structures             |
+| Aarav      | Patel     | Database Management Systems |
+| Rohan      | Mehta     | Database Management Systems |
+| Arjun      | Rathod    | Digital Electronics         |
+| Dev        | Chauhan   | Digital Electronics         |
+| Jay        | Modi      | Digital Electronics         |
+| Aarav      | Patel     | Introduction to SQL         |
+| Diya       | Shah      | Introduction to SQL         |
+| Rohan      | Mehta     | Introduction to SQL         |
+
+
+====================================================================================================
+
+11. 
+
+		 SELECT S.FIRST_NAME ,S.LAST_NAME ,C.C_NAME FROM STUDENTS AS S
+    -> LEFT JOIN ENROLLMENTS AS E
+    -> ON E.STUDENT_ID = S.STUDENT_ID
+    -> LEFT JOIN COURSES AS C
+    -> ON C.COURSE_ID = E.COURSE_ID
+    -> ORDER BY C.C_NAME;
++------------+-----------+-----------------------------+
+| FIRST_NAME | LAST_NAME | C_NAME                      |
++------------+-----------+-----------------------------+
+| Vivaan     | Desai     | Calculus I                  |
+| Yash       | Gohil     | Calculus I                  |
+| Neha       | Jadeja    | Calculus I                  |
+| Arjun      | Rathod    | Classical Mechanics         |
+| Aarav      | Patel     | Data Structures             |
+| Rohan      | Mehta     | Data Structures             |
+| Ananya     | Joshi     | Data Structures             |
+| Isha       | Trivedi   | Data Structures             |
+| Kabir      | Sharma    | Data Structures             |
+| Riya       | Parmar    | Data Structures             |
+| Karan      | Dave      | Data Structures             |
+| Aarav      | Patel     | Database Management Systems |
+| Rohan      | Mehta     | Database Management Systems |
+| Arjun      | Rathod    | Digital Electronics         |
+| Dev        | Chauhan   | Digital Electronics         |
+| Jay        | Modi      | Digital Electronics         |
+| Aarav      | Patel     | Introduction to SQL         |
+| Diya       | Shah      | Introduction to SQL         |
+| Rohan      | Mehta     | Introduction to SQL         |
+	
+====================================================================================================
+
+12.
+	
+	SELECT C.C_NAME,COUNT(STUDENT_ID) FROM ENROLLMENTS AS E
+    -> JOIN
+    -> COURSES AS C
+    -> ON E.COURSE_ID = C.COURSE_ID
+    -> GROUP BY C.C_NAME
+    -> HAVING COUNT(STUDENT_ID ) < 10;
++-----------------------------+-------------------+
+| C_NAME                      | COUNT(STUDENT_ID) |
++-----------------------------+-------------------+
+| Introduction to SQL         |                 8 |
+| Data Structures             |                 7 |
+| Calculus I                  |                 3 |
+| Principles of Management    |                 3 |
+| Digital Electronics         |                 3 |
+| Database Management Systems |                 2 |
+| Operating Systems           |                 2 |
+| Microprocessors             |                 2 |
+| Classical Mechanics         |                 1 |
++-----------------------------+-------------------+
+9 rows in set (0.012 sec)
+
+
+====================================================================================================
+
+13.
+
+	SELECT ENROLL_DATE , YEAR(ENROLL_DATE) FROM STUDENTS;
++-------------+-------------------+
+| ENROLL_DATE | YEAR(ENROLL_DATE) |
++-------------+-------------------+
+| 2022-06-14  |              2022 |
+| 2022-07-03  |              2022 |
+| 2022-07-19  |              2022 |
+| 2022-08-08  |              2022 |
+| 2022-09-12  |              2022 |
+| 2023-01-16  |              2023 |
+| 2023-03-07  |              2023 |
+| 2023-06-21  |              2023 |
+| 2023-08-14  |              2023 |
+| 2023-09-25  |              2023 |
+| 2023-11-09  |              2023 |
+| 2024-01-22  |              2024 |
+| 2024-02-13  |              2024 |
+| 2024-04-05  |              2024 |
+| 2024-06-18  |              2024 |
+| 2024-07-29  |              2024 |
+| 2024-08-20  |              2024 |
+| 2024-09-10  |              2024 |
+| 2024-10-15  |              2024 |
+| 2024-12-02  |              2024 |
++-------------+-------------------+
+20 rows in set (0.004 sec)
+
+
+====================================================================================================
+
+14.
+
+	SELECT FIRST_NAME , LAST_NAME ,CONCAT(FIRST_NAME,LAST_NAME ) AS "FULL NAME" FROM INSTRUCTOR;
++------------+-----------+--------------+
+| FIRST_NAME | LAST_NAME | FULL NAME    |
++------------+-----------+--------------+
+| Rajesh     | Kumar     | RajeshKumar  |
+| Sunita     | Verma     | SunitaVerma  |
+| Amit       | Singh     | AmitSingh    |
+| Kavita     | Nair      | KavitaNair   |
+| Vikram     | Rao       | VikramRao    |
+| Neelam     | Gupta     | NeelamGupta  |
+| Sanjay     | Iyer      | SanjayIyer   |
+| Pallavi    | Menon     | PallaviMenon |
+| Manoj      | Reddy     | ManojReddy   |
+| Rekha      | Kapoor    | RekhaKapoor  |
++------------+-----------+--------------+
+10 rows in set (0.006 sec)
+
+
+====================================================================================================
+
+15.
+
+	SELECT C.COURSE_ID ,C.C_NAME ,COUNT(E.STUDENT_ID),
+    -> SUM(COUNT(E.STUDENT_ID)) OVER(ORDER BY C.COURSE_ID) AS RUNNIG_COUNT
+    -> FROM COURSES AS C
+    -> JOIN
+    -> ENROLLMENTS AS E
+    -> ON E.COURSE_ID = C.COURSE_ID
+    -> GROUP BY C.COURSE_ID , C.C_NAME;
++-----------+-----------------------------+---------------------+--------------+
+| COURSE_ID | C_NAME                      | COUNT(E.STUDENT_ID) | RUNNIG_COUNT |
++-----------+-----------------------------+---------------------+--------------+
+|         1 | Introduction to SQL         |                   8 |            8 |
+|         2 | Data Structures             |                   7 |           15 |
+|         3 | Calculus I                  |                   3 |           18 |
+|         4 | Principles of Management    |                   3 |           21 |
+|         5 | Digital Electronics         |                   3 |           24 |
+|         6 | Database Management Systems |                   2 |           26 |
+|         7 | Operating Systems           |                   2 |           28 |
+|        10 | Classical Mechanics         |                   1 |           29 |
+|        12 | Microprocessors             |                   2 |           31 |
++-----------+-----------------------------+---------------------+--------------+
+9 rows in set (0.010 sec)
+
+====================================================================================================
+
+16. 
+
+	SELECT STUDENT_ID ,FIRST_NAME,LAST_NAME ,ENROLL_DATE , CURRENT_DATE() ,TIMESTAMPDIFF(YEAR,ENROLL_DATE , CURRENT_DATE()) AS "YEAR DIFFRENCE" ,
+    -> CASE
+    -> WHEN TIMESTAMPDIFF(YEAR,ENROLL_DATE , CURRENT_DATE()) >=4 THEN "SENIOR"
+    -> ELSE "JUNIOR"
+    -> END AS "LABEL"
+    -> FROM STUDENTS;
++------------+------------+-----------+-------------+----------------+----------------+--------+
+| STUDENT_ID | FIRST_NAME | LAST_NAME | ENROLL_DATE | CURRENT_DATE() | YEAR DIFFRENCE | LABEL  |
++------------+------------+-----------+-------------+----------------+----------------+--------+
+|       1001 | Aarav      | Patel     | 2022-06-14  | 2026-12-01     |              4 | SENIOR |
+|       1002 | Diya       | Shah      | 2022-07-03  | 2026-12-01     |              4 | SENIOR |
+|       1003 | Rohan      | Mehta     | 2022-07-19  | 2026-12-01     |              4 | SENIOR |
+|       1004 | Ananya     | Joshi     | 2022-08-08  | 2026-12-01     |              4 | SENIOR |
+|       1005 | Vivaan     | Desai     | 2022-09-12  | 2026-12-01     |              4 | SENIOR |
+|       1006 | Isha       | Trivedi   | 2023-01-16  | 2026-12-01     |              3 | JUNIOR |
+|       1007 | Kabir      | Sharma    | 2023-03-07  | 2026-12-01     |              3 | JUNIOR |
+|       1008 | Meera      | Vyas      | 2023-06-21  | 2026-12-01     |              3 | JUNIOR |
+|       1009 | Arjun      | Rathod    | 2023-08-14  | 2026-12-01     |              3 | JUNIOR |
+|       1010 | Sara       | Khan      | 2023-09-25  | 2026-12-01     |              3 | JUNIOR |
+|       1011 | Yash       | Gohil     | 2023-11-09  | 2026-12-01     |              3 | JUNIOR |
+|       1012 | Riya       | Parmar    | 2024-01-22  | 2026-12-01     |              2 | JUNIOR |
+|       1013 | Dev        | Chauhan   | 2024-02-13  | 2026-12-01     |              2 | JUNIOR |
+|       1014 | Priya      | Solanki   | 2024-04-05  | 2026-12-01     |              2 | JUNIOR |
+|       1015 | Harsh      | Bhatt     | 2024-06-18  | 2026-12-01     |              2 | JUNIOR |
+|       1016 | Neha       | Jadeja    | 2024-07-29  | 2026-12-01     |              2 | JUNIOR |
+|       1017 | Karan      | Dave      | 2024-08-20  | 2026-12-01     |              2 | JUNIOR |
+|       1018 | Pooja      | Raval     | 2024-09-10  | 2026-12-01     |              2 | JUNIOR |
+|       1019 | Jay        | Modi      | 2024-10-15  | 2026-12-01     |              2 | JUNIOR |
+|       1020 | Tanvi      | Pandya    | 2024-12-02  | 2026-12-01     |              1 | JUNIOR |
++------------+------------+-----------+-------------+----------------+----------------+--------+
+====================================================================================================
+====================================================================================================
+====================================================================================================
+====================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
