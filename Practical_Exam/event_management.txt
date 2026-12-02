@@ -459,4 +459,17 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 8.
 
 
-    1. 
+    1. SELECT EVENT_NAME ,  (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) AS REVENUE FROM EVENTS
+    -> WHERE  (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) < (SELECT AVG(TICKET_PRICE) FROM EVENTS);
++------------------+---------+
+| EVENT_NAME       | REVENUE |
++------------------+---------+
+| Food Carnival    |     600 |
+| Art Exhibition   |     250 |
+| City Marathon    |     800 |
+| Photography Expo |     350 |
++------------------+---------+
+4 rows in set (0.010 sec)
+
+
+    2.
