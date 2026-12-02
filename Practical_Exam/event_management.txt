@@ -1,0 +1,462 @@
+ 
+ 
+ 
+ CREATE TABLE VANUES(
+    -> VANUE_ID INT PRIMARY KEY,
+    -> VANUE_NAME VARCHAR(100),
+    -> LOCATION VARCHAR(200),
+    -> CAPACITY INT NOT NULL);
+
+ CREATE TABLE ORGANIZERS(
+    -> ORGE_ID INT PRIMARY KEY ,
+    -> ORGE_NAME VARCHAR(100),
+    -> CAONTACT_EMAIL VARCHAR(150),
+    -> PHONE_NUMBER VARCHAR(50) UNIQUE);
+
+
+CREATE TABLE ATTENDEES(
+    -> ATTENDEE_ID INT PRIMARY KEY,
+    -> NAME VARCHAR(100),
+    -> EMAIL VARCHAR(150),
+    -> PHONE_NUMBER VARCHAR(20) UNIQUE
+    -> );
+
+
+CREATE TABLE EVENTS(
+     EVENT_ID INT PRIMARY KEY,
+     EVENT_NAME VARCHAR(100),
+     EVENT_DATE DATE,
+     VANUE_ID INT,
+     ORGANIZER_ID INT ,
+     TICKET_PRICE FLOAT,
+     TOTAL_SEATS INT,
+     AVAILABLE_SEATS INT,
+     FOREIGN KEY (VANUE_ID) REFERENCES VANUES(VANUE_ID)
+     ON DELETE CASCADE
+     ON UPDATE CASCADE,
+     FOREIGN KEY (ORGANIZER_ID) REFERENCES ORGANIZERS(ORGE_ID)
+     ON DELETE CASCADE
+     ON UPDATE CASCADE
+        );
+
+
+
+CREATE TABLE TICKETS(
+    -> TICKET_ID INT PRIMARY KEY,
+    -> EVENT_ID INT,
+    -> ATTENDEE_ID INT ,
+    -> BOOKING_DATE DATE,
+    -> STATUS VARCHAR(20),
+    -> FOREIGN KEY(EVENT_ID) REFERENCES EVENTS(EVENT_ID)
+    -> ON DELETE CASCADE
+    -> ON UPDATE CASCADE,
+    -> FOREIGN KEY (ATTENDEE_ID) REFERENCES ATTENDEES(ATTENDEE_ID)
+    -> ON DELETE CASCADE
+    -> ON UPDATE CASCADE
+    -> );
+
+
+
+CREATE TABLE PAYMENTS(
+    ->      PAYMENT_ID INT PRIMARY KEY,
+    ->      TICKET_ID INT ,
+    ->      AMOUNT_PAID FLOAT,
+    ->      PAYMENT_STATUS VARCHAR(20),
+    ->      PAYMENT_DATE DATE,
+    ->      FOREIGN KEY (TICKET_ID) REFERENCES TICKETS(TICKET_ID)
+    ->      ON UPDATE CASCADE
+    ->      ON DELETE CASCADE
+    ->      );
+
+
+-- 1. VANUES
+
+INSERT INTO VANUES (VANUE_ID, VANUE_NAME, LOCATION, CAPACITY) VALUES
+(1, 'Grand Convention Hall', 'Kalawad Road, Rajkot',        500),
+(2, 'City Open Ground',      'SG Highway, Ahmedabad',       1000),
+(3, 'Startup Hub Arena',     'Adajan, Surat',               200),
+(4, 'Heritage Art Gallery',  'Alkapuri, Vadodara',          150);
+
+-- 2. ORGANIZERS
+
+INSERT INTO ORGANIZERS (ORGE_ID, ORGE_NAME, CAONTACT_EMAIL, PHONE_NUMBER) VALUES
+(1, 'TechSpark Events',   'info@techspark.com',      '9123400001'),
+(2, 'Melody Productions', 'hello@melodypro.com',     '9123400002'),
+(3, 'Creative Hub',       'contact@creativehub.in',  '9123400003');
+
+-- 3. ATTENDEES
+
+INSERT INTO ATTENDEES (ATTENDEE_ID, NAME, EMAIL, PHONE_NUMBER) VALUES
+(1,  'Rahul Sharma',  'rahul.sharma@gmail.com',  '9876500001'),
+(2,  'Priya Patel',   'priya.patel@gmail.com',   '9876500002'),
+(3,  'Amit Mehta',    'amit.mehta@gmail.com',    '9876500003'),
+(4,  'Neha Joshi',    'neha.joshi@gmail.com',    '9876500004'),
+(5,  'Karan Desai',   'karan.desai@gmail.com',   '9876500005'),
+(6,  'Sneha Shah',    'sneha.shah@gmail.com',    '9876500006'),
+(7,  'Vikram Singh',  'vikram.singh@gmail.com',  '9876500007'),
+(8,  'Anjali Verma',  'anjali.verma@gmail.com',  '9876500008'),
+(9,  'Rohan Trivedi', 'rohan.trivedi@gmail.com', '9876500009'),
+(10, 'Pooja Bhatt',   'pooja.bhatt@gmail.com',   '9876500010');
+
+-- 4. EVENTS
+
+INSERT INTO EVENTS (EVENT_ID, EVENT_NAME, EVENT_DATE, VANUE_ID, ORGANIZER_ID, TICKET_PRICE, TOTAL_SEATS, AVAILABLE_SEATS) VALUES
+(1, 'Tech Conference 2026', '2026-12-15', 1, 1, 1500, 500,  497),
+(2, 'Music Festival',       '2026-12-20', 2, 2, 2000, 1000, 999),
+(3, 'Startup Meetup',       '2027-01-10', 3, 1, 500,  200,  198),
+(4, 'Food Carnival',        '2027-01-25', 2, 3, 300,  800,  798),
+(5, 'Art Exhibition',       '2027-02-05', 4, 3, 250,  150,  149);
+
+-- 5. TICKETS
+
+INSERT INTO TICKETS (TICKET_ID, EVENT_ID, ATTENDEE_ID, BOOKING_DATE, STATUS) VALUES
+(1,  1, 1,  '2026-11-01', 'Confirmed'),
+(2,  1, 2,  '2026-11-03', 'Confirmed'),
+(3,  2, 3,  '2026-11-05', 'Confirmed'),
+(4,  2, 4,  '2026-11-06', 'Cancelled'),
+(5,  3, 5,  '2026-11-10', 'Confirmed'),
+(6,  3, 6,  '2026-11-12', 'Pending'),
+(7,  4, 7,  '2026-11-15', 'Confirmed'),
+(8,  4, 8,  '2026-11-18', 'Confirmed'),
+(9,  5, 9,  '2026-11-20', 'Confirmed'),
+(10, 1, 10, '2026-11-22', 'Confirmed');
+
+-- 6. PAYMENTS
+ 
+INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMENT_DATE) VALUES
+(1,  1,  1500, 'Paid',     '2026-11-01'),
+(2,  2,  1500, 'Paid',     '2026-11-03'),
+(3,  3,  2000, 'Paid',     '2026-11-05'),
+(4,  4,  2000, 'Refunded', '2026-11-08'),
+(5,  5,  500,  'Paid',     '2026-11-10'),
+(6,  6,  0,    'Pending',  '2026-11-12'),
+(7,  7,  300,  'Paid',     '2026-11-15'),
+(8,  8,  300,  'Paid',     '2026-11-18'),
+(9,  9,  250,  'Paid',     '2026-11-20'),
+(10, 10, 1500, 'Paid',     '2026-11-22');
+
+=====================================================================================================
+2.
+
+    1.
+
+    SELECT E.EVENT_NAME , E.EVENT_DATE , V.VANUE_NAME ,V.LOCATION FROM EVENTS AS E
+    ->      JOIN
+    ->      VANUES AS V
+    ->      ON E.VANUE_ID = V.VANUE_ID
+    ->      WHERE V.LOCATION ="ADAJAN, SURAT" AND CURRENT_DATE() < E.EVENT_DATE;
++----------------+------------+-------------------+---------------+
+| EVENT_NAME     | EVENT_DATE | VANUE_NAME        | LOCATION      |
++----------------+------------+-------------------+---------------+
+| Startup Meetup | 2027-01-10 | Startup Hub Arena | Adajan, Surat |
++----------------+------------+-------------------+---------------+
+1 row in set (0.008 sec)
+
+
+    2.
+        SELECT EVENT_ID ,EVENT_NAME, (TICKET_PRICE * AVAILABLE_SEATS) AS  "TOTAL REVENUE" FROM EVENTS LIMIT 5;
++----------+----------------------+---------------+
+| EVENT_ID | EVENT_NAME           | TOTAL REVENUE |
++----------+----------------------+---------------+
+|        1 | Tech Conference 2026 |        745500 |
+|        2 | Music Festival       |       1998000 |
+|        3 | Startup Meetup       |         99000 |
+|        4 | Food Carnival        |        239400 |
+|        5 | Art Exhibition       |         37250 |
++----------+----------------------+---------------+
+5 rows in set (0.007 sec)
+
+
+    3.
+            > SELECT A.ATTENDEE_ID , A.NAME , T.BOOKING_DATE ,CURRENT_DATE() FROM ATTENDEES AS A
+    -> JOIN
+    -> TICKETS AS T
+    -> ON A.ATTENDEE_ID = T.ATTENDEE_ID
+    -> WHERE  T.BOOKING_DATE >= DATE_SUB(CURRENT_DATE() , INTERVAL 7 DAY);
++-------------+---------------+--------------+----------------+
+| ATTENDEE_ID | NAME          | BOOKING_DATE | CURRENT_DATE() |
++-------------+---------------+--------------+----------------+
+|          13 | Nikhil Rathod | 2026-11-25   | 2026-12-02     |
+|           1 | Rahul Sharma  | 2026-11-26   | 2026-12-02     |
+|          14 | Divya Modi    | 2026-11-27   | 2026-12-02     |
+|           2 | Priya Patel   | 2026-11-28   | 2026-12-02     |
+|          15 | Yash Chauhan  | 2026-11-28   | 2026-12-02     |
+|           3 | Amit Mehta    | 2026-11-29   | 2026-12-02     |
+|           4 | Neha Joshi    | 2026-11-29   | 2026-12-02     |
+|           5 | Karan Desai   | 2026-11-30   | 2026-12-02     |
+|           6 | Sneha Shah    | 2026-11-30   | 2026-12-02     |
+|           7 | Vikram Singh  | 2026-12-01   | 2026-12-02     |
+|           8 | Anjali Verma  | 2026-12-01   | 2026-12-02     |
+|           9 | Rohan Trivedi | 2026-12-02   | 2026-12-02     |
+|          10 | Pooja Bhatt   | 2026-12-02   | 2026-12-02     |
++-------------+---------------+--------------+----------------+
+13 rows in set (0.010 sec)
+
+================================================================================================
+
+3.
+
+    1.
+        SELECT EVENT_ID , EVENT_NAME ,MONTHNAME(EVENT_DATE) , AVAILABLE_SEATS, (total_seats / 2) FROM EVENTS
+    -> WHERE MONTHNAME(EVENT_DATE) = "December" AND AVAILABLE_SEATS > (TOTAL_SEATS / 2);
++----------+----------------------+-----------------------+-----------------+-------------------+
+| EVENT_ID | EVENT_NAME           | MONTHNAME(EVENT_DATE) | AVAILABLE_SEATS | (total_seats / 2) |
++----------+----------------------+-----------------------+-----------------+-------------------+
+|        1 | Tech Conference 2026 | December              |             497 |          250.0000 |
+|        2 | Music Festival       | December              |             999 |          500.0000 |
++----------+----------------------+-----------------------+-----------------+-------------------+
+2 rows in set (0.011 sec)
+
+    2. 
+            SELECT A.ATTENDEE_ID , A.NAME , P.PAYMENT_STATUS , T.STATUS  AS BOOKING FROM ATTENDEES AS A
+    -> JOIN
+    -> TICKETS AS T
+    -> ON A.ATTENDEE_ID = T.ATTENDEE_ID
+    -> JOIN
+    -> PAYMENTS AS P
+    -> ON P.TICKET_ID = T.TICKET_ID
+    -> WHERE P.PAYMENT_STATUS ="PENDING" OR T.STATUS ="CONFIRMED" ;
++-------------+---------------+----------------+-----------+
+| ATTENDEE_ID | NAME          | PAYMENT_STATUS | BOOKING   |
++-------------+---------------+----------------+-----------+
+|           1 | Rahul Sharma  | SUCCESS        | CONFIRMED |
+|           1 | Rahul Sharma  | PENDING        | PENDING   |
+|           2 | Priya Patel   | SUCCESS        | CONFIRMED |
+|           3 | Amit Mehta    | SUCCESS        | CONFIRMED |
+|           3 | Amit Mehta    | SUCCESS        | CONFIRMED |
+|           4 | Neha Joshi    | SUCCESS        | CONFIRMED |
+|           5 | Karan Desai   | SUCCESS        | CONFIRMED |
+|           5 | Karan Desai   | SUCCESS        | CONFIRMED |
+|           6 | Sneha Shah    | PENDING        | PENDING   |
+|           6 | Sneha Shah    | SUCCESS        | CONFIRMED |
+|           7 | Vikram Singh  | SUCCESS        | CONFIRMED |
+|           7 | Vikram Singh  | PENDING        | PENDING   |
+|           8 | Anjali Verma  | SUCCESS        | CONFIRMED |
+|           8 | Anjali Verma  | SUCCESS        | CONFIRMED |
+|           9 | Rohan Trivedi | SUCCESS        | CONFIRMED |
+|           9 | Rohan Trivedi | SUCCESS        | CONFIRMED |
+
+
+    3.
+             SELECT * FROM EVENTS WHERE NOT AVAILABLE_SEATS = 0;
++----------+----------------------+------------+----------+--------------+--------------+-------------+-----------------+
+| EVENT_ID | EVENT_NAME           | EVENT_DATE | VANUE_ID | ORGANIZER_ID | TICKET_PRICE | TOTAL_SEATS | AVAILABLE_SEATS |
++----------+----------------------+------------+----------+--------------+--------------+-------------+-----------------+
+|        1 | Tech Conference 2026 | 2026-12-15 |        1 |            1 |         1500 |         500 |             497 |
+|        2 | Music Festival       | 2026-12-20 |        2 |            2 |         2000 |        1000 |             999 |
+|        3 | Startup Meetup       | 2027-01-10 |        3 |            1 |          500 |         200 |             198 |
+|        4 | Food Carnival        | 2027-01-25 |        2 |            3 |          300 |         800 |             798 |
+|        5 | Art Exhibition       | 2027-02-05 |        4 |            3 |          250 |         150 |             149 |
+|        6 | City Marathon        | 2027-02-14 |        6 |            4 |          400 |         300 |             298 |
+|        7 | Comedy Night         | 2027-02-20 |        5 |            2 |          800 |         700 |             698 |
+|        8 | AI Workshop          | 2027-03-05 |        3 |            1 |         1200 |         200 |             199 |
+|        9 | Folk Dance Night     | 2027-03-12 |        6 |            2 |          600 |         300 |             298 |
+|       10 | Photography Expo     | 2027-03-22 |        4 |            3 |          350 |         150 |             149 |
+|       11 | Business Summit      | 2027-04-08 |        1 |            1 |         2500 |         500 |             497 |
+|       12 | Cricket Fan Meet     | 2027-04-18 |        2 |            4 |          700 |        1000 |             998 |
+
+
+=============================================================================================
+
+
+4.
+
+
+    1.
+        SELECT EVENT_ID , EVENT_NAME , TICKET_PRICE, EVENT_DATE FROM EVENTS
+    -> ORDER BY EVENT_DATE ASC;
++----------+----------------------+--------------+------------+
+| EVENT_ID | EVENT_NAME           | TICKET_PRICE | EVENT_DATE |
++----------+----------------------+--------------+------------+
+|        1 | Tech Conference 2026 |         1500 | 2026-12-15 |
+|        2 | Music Festival       |         2000 | 2026-12-20 |
+|        3 | Startup Meetup       |          500 | 2027-01-10 |
+|        4 | Food Carnival        |          300 | 2027-01-25 |
+|        5 | Art Exhibition       |          250 | 2027-02-05 |
+|        6 | City Marathon        |          400 | 2027-02-14 |
+|        7 | Comedy Night         |          800 | 2027-02-20 |
+|        8 | AI Workshop          |         1200 | 2027-03-05 |
+|        9 | Folk Dance Night     |          600 | 2027-03-12 |
+|       10 | Photography Expo     |          350 | 2027-03-22 |
+|       11 | Business Summit      |         2500 | 2027-04-08 |
+|       12 | Cricket Fan Meet     |          700 | 2027-04-18 |
++----------+----------------------+--------------+------------+
+
+    2.
+        SELECT E.EVENT_NAME,COUNT(T.ATTENDEE_ID) FROM EVENTS AS E
+    -> JOIN
+    -> TICKETS AS T
+    -> ON T.EVENT_ID = E.EVENT_ID
+    -> GROUP BY E.EVENT_NAME;
++----------------------+----------------------+
+| EVENT_NAME           | COUNT(T.ATTENDEE_ID) |
++----------------------+----------------------+
+| Tech Conference 2026 |                    3 |
+| Music Festival       |                    2 |
+| Startup Meetup       |                    2 |
+| Food Carnival        |                    2 |
+| Art Exhibition       |                    1 |
+| City Marathon        |                    2 |
+| Comedy Night         |                    2 |
+| AI Workshop          |                    2 |
+| Folk Dance Night     |                    2 |
+| Photography Expo     |                    2 |
+| Business Summit      |                    3 |
+| Cricket Fan Meet     |                    2 |
++----------------------+----------------------+
+12 rows in set (0.014 sec)
+
+
+    3.
+         SELECT EVENT_NAME , (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) AS REVENUE FROM EVENTS ;
++----------------------+---------+
+| EVENT_NAME           | REVENUE |
++----------------------+---------+
+| Tech Conference 2026 |    4500 |
+| Music Festival       |    2000 |
+| Startup Meetup       |    1000 |
+| Food Carnival        |     600 |
+| Art Exhibition       |     250 |
+| City Marathon        |     800 |
+| Comedy Night         |    1600 |
+| AI Workshop          |    1200 |
+| Folk Dance Night     |    1200 |
+| Photography Expo     |     350 |
+| Business Summit      |    7500 |
+| Cricket Fan Meet     |    1400 |
++----------------------+---------+
+12 rows in set (0.007 sec)
+
+
+
+
+===========================================================================================
+
+5.
+    1.
+        SELECT SUM( (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS))) AS TOTAL_REVENUE FROM EVENTS ;
++---------------+
+| TOTAL_REVENUE |
++---------------+
+|         22400 |
++---------------+
+1 row in set (0.009 sec)
+
+
+    2.
+        SELECT EVENT_NAME , MAX(TOTAL_SEATS - AVAILABLE_SEATS) AS "TOTAL ATTENDEE" FROM EVENTS GROUP BY EVENT_NAME LIMIT 1;
++----------------------+----------------+
+| EVENT_NAME           | TOTAL ATTENDEE |
++----------------------+----------------+
+| Tech Conference 2026 |              3 |
++----------------------+----------------+
+1 row in set (0.008 sec)
+
+
+    3. 
+        SELECT AVG(TICKET_PRICE) FROM EVENTS;
++-------------------+
+| AVG(TICKET_PRICE) |
++-------------------+
+|               925 |
++-------------------+
+1 row in set (0.007 sec)
+
+===========================================================================================
+
+6.
+
+    1. ALTER TABLE TICKETS
+    -> ADD CONSTRAINT UQ_ATTENDEE_EVENT UNIQUE (EVENT_ID, ATTENDEE_ID);
+
+
+7.
+
+    1. 
+         SELECT E.EVENT_NAME , E.EVENT_DATE , V.VANUE_NAME , V.LOCATION FROM EVENTS AS E
+    -> INNER JOIN
+    -> VANUES AS V
+    -> ON V.VANUE_ID = E.VANUE_ID;
++----------------------+------------+-----------------------+-------------------------+
+| EVENT_NAME           | EVENT_DATE | VANUE_NAME            | LOCATION                |
++----------------------+------------+-----------------------+-------------------------+
+| Tech Conference 2026 | 2026-12-15 | Grand Convention Hall | Kalawad Road, Rajkot    |
+| Business Summit      | 2027-04-08 | Grand Convention Hall | Kalawad Road, Rajkot    |
+| Music Festival       | 2026-12-20 | City Open Ground      | SG Highway, Ahmedabad   |
+| Food Carnival        | 2027-01-25 | City Open Ground      | SG Highway, Ahmedabad   |
+| Cricket Fan Meet     | 2027-04-18 | City Open Ground      | SG Highway, Ahmedabad   |
+| Startup Meetup       | 2027-01-10 | Startup Hub Arena     | Adajan, Surat           |
+| AI Workshop          | 2027-03-05 | Startup Hub Arena     | Adajan, Surat           |
+| Art Exhibition       | 2027-02-05 | Heritage Art Gallery  | Alkapuri, Vadodara      |
+| Photography Expo     | 2027-03-22 | Heritage Art Gallery  | Alkapuri, Vadodara      |
+| Comedy Night         | 2027-02-20 | Riverfront Auditorium | Riverfront, Ahmedabad   |
+| City Marathon        | 2027-02-14 | Sunset Garden         | University Road, Rajkot |
+| Folk Dance Night     | 2027-03-12 | Sunset Garden         | University Road, Rajkot |
++----------------------+------------+-----------------------+-------------------------+
+
+
+    2.
+        SELECT A.NAME ,T.STATUS FROM ATTENDEES AS A
+    -> LEFT JOIN
+    -> TICKETS AS T
+    -> ON T.ATTENDEE_ID = A.ATTENDEE_ID
+    -> LEFT JOIN
+    -> PAYMENTS AS P
+    -> ON P.TICKET_ID = T.TICKET_ID
+    -> WHERE T.STATUS ="PENDING";
++--------------+---------+
+| NAME         | STATUS  |
++--------------+---------+
+| Sneha Shah   | PENDING |
+| Rahul Sharma | PENDING |
+| Vikram Singh | PENDING |
++--------------+---------+
+3 rows in set (0.008 sec)
+
+
+
+    3.
+         SELECT E.EVENT_NAME,E.EVENT_DATE FROM EVENTS AS E
+    -> RIGHT JOIN
+    -> TICKETS AS T
+    -> ON E.EVENT_ID = T.TICKET_ID
+    -> WHERE T.STATUS ="PENDING";
++---------------+------------+
+| EVENT_NAME    | EVENT_DATE |
++---------------+------------+
+| City Marathon | 2027-02-14 |
+| NULL          | NULL       |
+| NULL          | NULL       |
++---------------+------------+
+3 rows in set (0.008 sec)
+
+
+    4.
+
+         SELECT A.ATTENDEE_ID , A.NAME FROM ATTENDEES AS A
+    -> LEFT JOIN
+    -> TICKETS AS T
+    -> ON T.ATTENDEE_ID = A.ATTENDEE_ID
+    -> WHERE T.STATUS="PENDING"
+    ->
+    -> UNION
+    -> SELECT A.ATTENDEE_ID , A.NAME FROM ATTENDEES AS A
+    -> RIGHT JOIN
+    -> TICKETS AS T
+    -> ON T.ATTENDEE_ID = A.ATTENDEE_ID
+    -> WHERE T.STATUS="PENDING";
++-------------+--------------+
+| ATTENDEE_ID | NAME         |
++-------------+--------------+
+|           6 | Sneha Shah   |
+|           1 | Rahul Sharma |
+|           7 | Vikram Singh |
++-------------+--------------+
+3 rows in set (0.011 sec)
+
+
+
+8.
+
+
+    1. 
