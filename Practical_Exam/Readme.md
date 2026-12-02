@@ -1,198 +1,147 @@
-# Event Ticket Booking System (MySQL)
+<div align="center">
 
-A relational database project for managing events, venues, organizers, attendees, ticket bookings, and payments. It includes the schema, sample data, and a set of practice queries covering joins, aggregation, filtering, constraints, and set operations.
+# 🎟️ Event Management System
 
----
+### A MySQL database project for event ticket booking, payments & analytics
 
-## Table of Contents
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/Language-SQL-orange?style=for-the-badge)
+![Queries](https://img.shields.io/badge/Queries-30%2B-success?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
 
-- [Overview](#overview)
-- [Database Schema](#database-schema)
-- [Entity Relationships](#entity-relationships)
-- [Setup](#setup)
-- [Query Reference](#query-reference)
-- [Known Issues & Suggestions](#known-issues--suggestions)
-- [Tech Stack](#tech-stack)
+</div>
 
 ---
 
-## Overview
+## 📖 About the Project
 
-The database models a simple event ticketing workflow:
+This project models a real-world **event management and ticket booking system**. It covers everything from venues and organizers to attendees, bookings and payments — and includes **30+ SQL queries** that practice everything from basic filtering to advanced window functions.
 
-1. **Organizers** host **Events** at **Venues**.
-2. **Attendees** book **Tickets** for events.
-3. Each ticket has a **Payment** record (Paid, Pending, or Refunded).
+It's built to demonstrate strong fundamentals in **database design, relationships, joins, aggregation and analytics**.
 
-All foreign keys use `ON DELETE CASCADE` and `ON UPDATE CASCADE`.
+## 📑 Table of Contents
 
----
+- [Features](#-features)
+- [Database Design](#-database-design)
+- [Table Structure](#-table-structure)
+- [SQL Concepts Covered](#-sql-concepts-covered)
+- [Sample Queries](#-sample-queries)
+- [How to Run](#-how-to-run)
+- [What I Learned](#-what-i-learned)
+- [Author](#-author)
 
-## Database Schema
+## ✨ Features
 
-### `VANUES`
-| Column | Type | Notes |
-|---|---|---|
-| `VANUE_ID` | INT | Primary key |
-| `VANUE_NAME` | VARCHAR(100) | |
-| `LOCATION` | VARCHAR(200) | |
-| `CAPACITY` | INT | NOT NULL |
+- 🏛️ Manage **venues** across multiple cities (Rajkot, Ahmedabad, Surat, Vadodara)
+- 🎤 Track **organizers** and the events they host
+- 👥 Store **attendee** details with unique phone numbers
+- 🎫 Handle **ticket bookings** with statuses — *Confirmed, Pending, Cancelled*
+- 💳 Record **payments** with statuses — *Paid, Pending, Refunded*
+- 📊 Analyze **revenue, seat availability, demand and booking trends**
 
-### `ORGANIZERS`
-| Column | Type | Notes |
-|---|---|---|
-| `ORGE_ID` | INT | Primary key |
-| `ORGE_NAME` | VARCHAR(100) | |
-| `CAONTACT_EMAIL` | VARCHAR(150) | |
-| `PHONE_NUMBER` | VARCHAR(50) | UNIQUE |
-
-### `ATTENDEES`
-| Column | Type | Notes |
-|---|---|---|
-| `ATTENDEE_ID` | INT | Primary key |
-| `NAME` | VARCHAR(100) | |
-| `EMAIL` | VARCHAR(150) | |
-| `PHONE_NUMBER` | VARCHAR(20) | UNIQUE |
-
-### `EVENTS`
-| Column | Type | Notes |
-|---|---|---|
-| `EVENT_ID` | INT | Primary key |
-| `EVENT_NAME` | VARCHAR(100) | |
-| `EVENT_DATE` | DATE | |
-| `VANUE_ID` | INT | FK → `VANUES(VANUE_ID)` |
-| `ORGANIZER_ID` | INT | FK → `ORGANIZERS(ORGE_ID)` |
-| `TICKET_PRICE` | FLOAT | |
-| `TOTAL_SEATS` | INT | |
-| `AVAILABLE_SEATS` | INT | |
-
-### `TICKETS`
-| Column | Type | Notes |
-|---|---|---|
-| `TICKET_ID` | INT | Primary key |
-| `EVENT_ID` | INT | FK → `EVENTS(EVENT_ID)` |
-| `ATTENDEE_ID` | INT | FK → `ATTENDEES(ATTENDEE_ID)` |
-| `BOOKING_DATE` | DATE | |
-| `STATUS` | VARCHAR(20) | Confirmed / Pending / Cancelled |
-
-A `UNIQUE (EVENT_ID, ATTENDEE_ID)` constraint (`UQ_ATTENDEE_EVENT`) is added later so an attendee cannot book the same event twice.
-
-### `PAYMENTS`
-| Column | Type | Notes |
-|---|---|---|
-| `PAYMENT_ID` | INT | Primary key |
-| `TICKET_ID` | INT | FK → `TICKETS(TICKET_ID)` |
-| `AMOUNT_PAID` | FLOAT | |
-| `PAYMENT_STATUS` | VARCHAR(20) | Paid / Pending / Refunded |
-| `PAYMENT_DATE` | DATE | |
-
----
-
-## Entity Relationships
+## 🧩 Database Design
 
 ```mermaid
-erDiagram
-    VANUES     ||--o{ EVENTS    : hosts
-    ORGANIZERS ||--o{ EVENTS    : organizes
-    EVENTS     ||--o{ TICKETS   : has
-    ATTENDEES  ||--o{ TICKETS   : books
-    TICKETS    ||--o{ PAYMENTS  : "paid by"
+flowchart LR
+    V([🏛️ Venues]) --> E{{🎉 Events}}
+    O([🎤 Organizers]) --> E
+    E --> T[🎫 Tickets]
+    A([👥 Attendees]) --> T
+    T --> P[💳 Payments]
+
+    style E fill:#4479A1,color:#fff,stroke:#2d5a7b
+    style T fill:#f39c12,color:#fff,stroke:#c77c0a
+    style P fill:#27ae60,color:#fff,stroke:#1e8449
 ```
 
----
+<sub>🔗 Foreign keys use `ON DELETE CASCADE` and `ON UPDATE CASCADE`.</sub>
 
-## Setup
+## 🗂️ Table Structure
 
-1. Make sure MySQL (or MariaDB) is installed and running.
-2. Create and select a database:
-   ```sql
-   CREATE DATABASE event_management;
-   USE event_management;
-   ```
-3. Run the `CREATE TABLE` statements in this order (parents before children):
-   `VANUES` → `ORGANIZERS` → `ATTENDEES` → `EVENTS` → `TICKETS` → `PAYMENTS`
-4. Run the `INSERT` statements in the same order.
-5. Run the queries from the sections below.
+| Table | Key Columns | Purpose |
+|-------|-------------|---------|
+| 🏛️ `VANUES` | `VANUE_ID`, `VANUE_NAME`, `LOCATION`, `CAPACITY` | Event locations and their capacity |
+| 🎤 `ORGANIZERS` | `ORGE_ID`, `ORGE_NAME`, `CAONTACT_EMAIL`, `PHONE_NUMBER` | Companies that organize events |
+| 👥 `ATTENDEES` | `ATTENDEE_ID`, `NAME`, `EMAIL`, `PHONE_NUMBER` | People who book tickets |
+| 🎉 `EVENTS` | `EVENT_ID`, `EVENT_NAME`, `EVENT_DATE`, `TICKET_PRICE`, `TOTAL_SEATS`, `AVAILABLE_SEATS` | Event details and seat tracking |
+| 🎫 `TICKETS` | `TICKET_ID`, `EVENT_ID`, `ATTENDEE_ID`, `BOOKING_DATE`, `STATUS` | Bookings made by attendees |
+| 💳 `PAYMENTS` | `PAYMENT_ID`, `TICKET_ID`, `AMOUNT_PAID`, `PAYMENT_STATUS`, `PAYMENT_DATE` | Payment record for each ticket |
 
-> The sample data covers 4 venues, 3 organizers, 10 attendees, 5 events, 10 tickets, and 10 payments. The query outputs in this project also show extra rows (for example events 6–12 and attendees 11–15), so additional inserts were evidently run afterwards.
+## 📚 SQL Concepts Covered
 
----
+| Category | Concepts |
+|----------|----------|
+| 🔎 **Filtering & Sorting** | `WHERE`, `ORDER BY`, `LIMIT`, `NOT`, `BETWEEN` |
+| 🔗 **Joins** | `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, Full Join using `UNION` |
+| 📈 **Aggregation** | `SUM`, `AVG`, `MAX`, `COUNT`, `GROUP BY`, `HAVING` |
+| 🧠 **Subqueries** | Filtering results against `AVG()` |
+| 📅 **Date Functions** | `CURDATE()`, `DATEDIFF()`, `DATE_SUB()`, `MONTHNAME()`, `DATE_FORMAT()` |
+| 🔤 **String Functions** | `UPPER()`, `TRIM()`, `REPLACE()` |
+| 🪟 **Window Functions** | `RANK()`, running totals with `COUNT() OVER()` |
+| 🔀 **Conditional Logic** | `CASE WHEN ... THEN ... END` |
+| 🔐 **Constraints** | `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `NOT NULL` |
 
-## Query Reference
+## 💡 Sample Queries
 
-### Section 2 – Filtering & Date Functions
-| # | Description |
-|---|---|
-| 2.1 | Upcoming events held at venues in **Adajan, Surat** (joins `EVENTS` and `VANUES`, uses `CURRENT_DATE()`) |
-| 2.2 | Calculates a revenue figure per event (`TICKET_PRICE * AVAILABLE_SEATS`) |
-| 2.3 | Attendees who booked a ticket in the **last 7 days** (`DATE_SUB`) |
+**1️⃣ Days remaining until each event**
 
-### Section 3 – Conditions & Logical Operators
-| # | Description |
-|---|---|
-| 3.1 | December events where more than half the seats are still available (`MONTHNAME`) |
-| 3.2 | Attendees whose payment is pending **or** whose booking is confirmed (three-table join) |
-| 3.3 | All events that still have available seats (`NOT AVAILABLE_SEATS = 0`) |
+```sql
+SELECT EVENT_NAME, EVENT_DATE,
+       DATEDIFF(EVENT_DATE, CURDATE()) AS REMAINING_DAYS
+FROM EVENTS;
+```
 
-### Section 4 – Sorting, Grouping & Calculations
-| # | Description |
-|---|---|
-| 4.1 | Events with price and date, sorted by date ascending |
-| 4.2 | Number of tickets booked per event (`GROUP BY`) |
-| 4.3 | Revenue per event using seats sold: `TICKET_PRICE * (TOTAL_SEATS - AVAILABLE_SEATS)` |
+**2️⃣ Rank events by revenue (window function)**
 
-### Section 5 – Aggregate Functions
-| # | Description |
-|---|---|
-| 5.1 | Total revenue across all events (`SUM`) |
-| 5.2 | Event with the highest number of attendees (`MAX`) |
-| 5.3 | Average ticket price (`AVG`) → **925** |
+```sql
+SELECT EVENT_NAME,
+       TICKET_PRICE * (TOTAL_SEATS - AVAILABLE_SEATS) AS REVENUE,
+       RANK() OVER (ORDER BY TICKET_PRICE * (TOTAL_SEATS - AVAILABLE_SEATS) DESC) AS `RANK`
+FROM EVENTS;
+```
 
-### Section 6 – Constraints
-| # | Description |
-|---|---|
-| 6.1 | Adds `UNIQUE (EVENT_ID, ATTENDEE_ID)` to `TICKETS` to prevent duplicate bookings |
+**3️⃣ Organizers hosting 3 or more events**
 
-### Section 7 – Joins & Set Operations
-| # | Description |
-|---|---|
-| 7.1 | `INNER JOIN` listing every event with its venue name and location |
-| 7.2 | `LEFT JOIN` listing attendees with pending ticket status |
-| 7.3 | `RIGHT JOIN` between events and tickets with pending status |
-| 7.4 | Emulated `FULL OUTER JOIN` using `LEFT JOIN` + `UNION` + `RIGHT JOIN` for pending attendees |
+```sql
+SELECT O.ORGE_NAME, COUNT(E.ORGANIZER_ID) AS TOTAL_EVENTS
+FROM ORGANIZERS AS O
+JOIN EVENTS AS E ON E.ORGANIZER_ID = O.ORGE_ID
+GROUP BY O.ORGE_NAME
+HAVING COUNT(E.ORGANIZER_ID) >= 3;
+```
 
-### Section 8
-Placeholder – no query written yet.
+**4️⃣ Categorize events by demand**
 
----
+```sql
+SELECT EVENT_NAME,
+  CASE
+    WHEN AVAILABLE_SEATS < TOTAL_SEATS * 0.20 THEN 'HIGH DEMAND'
+    WHEN AVAILABLE_SEATS BETWEEN TOTAL_SEATS * 0.20 AND TOTAL_SEATS * 0.50 THEN 'MODERATE DEMAND'
+    ELSE 'LOW DEMAND'
+  END AS DEMAND
+FROM EVENTS;
+```
 
-## Known Issues & Suggestions
 
-These are small fixes that would make the project more correct and easier to maintain.
+## 🎓 What I Learned
 
-**Schema**
-- Typos in names: `VANUES` / `VANUE_ID` / `VANUE_NAME` should be `VENUES` / `VENUE_ID` / `VENUE_NAME`, and `CAONTACT_EMAIL` should be `CONTACT_EMAIL`.
-- Consider `DECIMAL(10,2)` instead of `FLOAT` for `TICKET_PRICE` and `AMOUNT_PAID` to avoid rounding errors with money.
-- `EMAIL` in `ATTENDEES` and `CAONTACT_EMAIL` in `ORGANIZERS` could be made `UNIQUE`.
+- Designing a normalized relational database with proper keys and constraints
+- Writing multi-table joins to answer real business questions
+- Using aggregate and window functions for revenue and booking analytics
+- Handling dates, strings and conditional logic in MySQL
+- Preventing duplicate bookings with a `UNIQUE (EVENT_ID, ATTENDEE_ID)` constraint
 
-**Queries**
-- **2.2** – The column is labelled "TOTAL REVENUE" but multiplies price by *available* seats, which is unsold inventory. Use `TOTAL_SEATS - AVAILABLE_SEATS` for revenue (as in 4.3).
-- **3.2** – The result shows `SUCCESS` and uppercase statuses, but the stored values are `Paid` and `Confirmed`. Make sure the output matches the data actually in the tables. Also, the `OR` condition pulls in confirmed bookings as well as pending payments; use `AND` if you only want confirmed bookings with pending payments.
-- **5.2** – `GROUP BY EVENT_NAME ... LIMIT 1` with no `ORDER BY` returns an arbitrary row. Use:
-  ```sql
-  SELECT EVENT_NAME, (TOTAL_SEATS - AVAILABLE_SEATS) AS TOTAL_ATTENDEES
-  FROM EVENTS
-  ORDER BY TOTAL_ATTENDEES DESC
-  LIMIT 1;
-  ```
-- **7.3** – The join condition `E.EVENT_ID = T.TICKET_ID` compares an event ID to a ticket ID, which is why the output contains `NULL` rows. It should be `E.EVENT_ID = T.EVENT_ID`.
-- **7.4** – Since the `WHERE T.STATUS = "PENDING"` filter is applied to both sides, the `LEFT JOIN` effectively behaves as an `INNER JOIN`. A true full outer join would need the filter handled differently.
-- **Seat counts** – `AVAILABLE_SEATS` is stored manually and can drift from the tickets actually booked. A trigger or a computed query would keep it consistent.
+## 👨‍💻 Author
+
+**Alay Sakhiya**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Alaysakhiya-181717?style=for-the-badge&logo=github)](https://github.com/Alaysakhiya)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Alay%20Sakhiya-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alay-sakhiya-952b21412/)
 
 ---
 
-## Tech Stack
+<div align="center">
 
-- **Database:** MySQL / MariaDB
-- **Language:** SQL (DDL, DML, DQL)
-- **Concepts covered:** Primary & foreign keys, cascading actions, unique constraints, `INNER` / `LEFT` / `RIGHT` joins, `UNION`, aggregates (`SUM`, `AVG`, `MAX`, `COUNT`), `GROUP BY`, date functions
+⭐ **If you found this project helpful, please give it a star!** ⭐
+
+</div>

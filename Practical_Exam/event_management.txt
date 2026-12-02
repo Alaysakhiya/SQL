@@ -135,6 +135,8 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 (9,  9,  250,  'Paid',     '2026-11-20'),
 (10, 10, 1500, 'Paid',     '2026-11-22');
 
+==============================================================================================
+==============================================================================================
 =====================================================================================================
 2.
 
@@ -192,6 +194,8 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 +-------------+---------------+--------------+----------------+
 13 rows in set (0.010 sec)
 
+==============================================================================================
+==============================================================================================
 ================================================================================================
 
 3.
@@ -257,6 +261,8 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 
 
 =============================================================================================
+==============================================================================================
+==============================================================================================
 
 
 4.
@@ -330,6 +336,8 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 
 
 
+==============================================================================================
+==============================================================================================
 ===========================================================================================
 
 5.
@@ -363,12 +371,17 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 1 row in set (0.007 sec)
 
 ===========================================================================================
+==============================================================================================
+==============================================================================================
 
 6.
 
     1. ALTER TABLE TICKETS
     -> ADD CONSTRAINT UQ_ATTENDEE_EVENT UNIQUE (EVENT_ID, ATTENDEE_ID);
 
+==============================================================================================
+==============================================================================================
+==============================================================================================
 
 7.
 
@@ -454,22 +467,393 @@ INSERT INTO PAYMENTS (PAYMENT_ID, TICKET_ID, AMOUNT_PAID, PAYMENT_STATUS, PAYMEN
 +-------------+--------------+
 3 rows in set (0.011 sec)
 
+==============================================================================================
+==============================================================================================
+==============================================================================================
 
 
 8.
 
 
-    1. SELECT EVENT_NAME ,  (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) AS REVENUE FROM EVENTS
-    -> WHERE  (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) < (SELECT AVG(TICKET_PRICE) FROM EVENTS);
-+------------------+---------+
-| EVENT_NAME       | REVENUE |
-+------------------+---------+
-| Food Carnival    |     600 |
-| Art Exhibition   |     250 |
-| City Marathon    |     800 |
-| Photography Expo |     350 |
-+------------------+---------+
-4 rows in set (0.010 sec)
+    1. 
+        SELECT EVENT_NAME ,  (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) AS REVENUE FROM EVENTS
+    ->  WHERE  (TICKET_PRICE *(TOTAL_SEATS - AVAILABLE_SEATS)) > (SELECT AVG(TICKET_PRICE) FROM EVENTS);
++----------------------+---------+
+| EVENT_NAME           | REVENUE |
++----------------------+---------+
+| Tech Conference 2026 |    4500 |
+| Music Festival       |    2000 |
+| Startup Meetup       |    1000 |
+| Comedy Night         |    1600 |
+| AI Workshop          |    1200 |
+| Folk Dance Night     |    1200 |
+| Business Summit      |    7500 |
+| Cricket Fan Meet     |    1400 |
++----------------------+---------+
+8 rows in set (0.010 sec)
+
+    
+    2.
+
+            SELECT A.NAME , COUNT(T.TICKET_ID) AS "BOOKED TICKET" FROM TICKETS AS T
+    -> JOIN
+    -> ATTENDEES AS A
+    -> ON T.ATTENDEE_ID = A.ATTENDEE_ID
+    -> GROUP BY A.NAME
+    -> HAVING COUNT(T.TICKET_ID) >=2;
++---------------+---------------+
+| NAME          | BOOKED TICKET |
++---------------+---------------+
+| Rahul Sharma  |             2 |
+| Priya Patel   |             2 |
+| Amit Mehta    |             2 |
+| Neha Joshi    |             2 |
+| Karan Desai   |             2 |
+| Sneha Shah    |             2 |
+| Vikram Singh  |             2 |
+| Anjali Verma  |             2 |
+| Rohan Trivedi |             2 |
+| Pooja Bhatt   |             2 |
++---------------+---------------+
+10 rows in set (0.011 sec)
+
+
+    3. 
+            SELECT O.ORGE_NAME ,COUNT(E.ORGANIZER_ID) FROM ORGANIZERS AS O
+    -> JOIN
+    -> EVENTS AS E
+    -> ON E.ORGANIZER_ID = O.ORGE_ID
+    -> GROUP BY O.ORGE_NAME
+    -> HAVING COUNT(E.ORGANIZER_ID) >=3;
++--------------------+-----------------------+
+| ORGE_NAME          | COUNT(E.ORGANIZER_ID) |
++--------------------+-----------------------+
+| TechSpark Events   |                     4 |
+| Melody Productions |                     3 |
+| Creative Hub       |                     3 |
++--------------------+-----------------------+
+3 rows in set (0.013 sec)
+
+==============================================================================================
+==============================================================================================
+==============================================================================================
+
+
+9.
+    
+    1.
+            SELECT EVENT_NAME ,EVENT_DATE ,MONTHNAME(EVENT_DATE) AS"MONTH NAME" FROM EVENTS;
++----------------------+------------+------------+
+| EVENT_NAME           | EVENT_DATE | MONTH NAME |
++----------------------+------------+------------+
+| Tech Conference 2026 | 2026-12-15 | December   |
+| Music Festival       | 2026-12-20 | December   |
+| Startup Meetup       | 2027-01-10 | January    |
+| Food Carnival        | 2027-01-25 | January    |
+| Art Exhibition       | 2027-02-05 | February   |
+| City Marathon        | 2027-02-14 | February   |
+| Comedy Night         | 2027-02-20 | February   |
+| AI Workshop          | 2027-03-05 | March      |
+| Folk Dance Night     | 2027-03-12 | March      |
+| Photography Expo     | 2027-03-22 | March      |
+| Business Summit      | 2027-04-08 | April      |
+| Cricket Fan Meet     | 2027-04-18 | April      |
++----------------------+------------+------------+
 
 
     2.
+
+            SELECT EVENT_NAME , EVENT_DATE , CURDATE(), DATEDIFF(EVENT_DATE , CURDATE()) AS "REMAINING DAYS"FROM EVENTS ;
++----------------------+------------+------------+----------------+
+| EVENT_NAME           | EVENT_DATE | CURDATE()  | REMAINING DAYS |
++----------------------+------------+------------+----------------+
+| Tech Conference 2026 | 2026-12-15 | 2026-12-02 |             13 |
+| Music Festival       | 2026-12-20 | 2026-12-02 |             18 |
+| Startup Meetup       | 2027-01-10 | 2026-12-02 |             39 |
+| Food Carnival        | 2027-01-25 | 2026-12-02 |             54 |
+| Art Exhibition       | 2027-02-05 | 2026-12-02 |             65 |
+| City Marathon        | 2027-02-14 | 2026-12-02 |             74 |
+| Comedy Night         | 2027-02-20 | 2026-12-02 |             80 |
+| AI Workshop          | 2027-03-05 | 2026-12-02 |             93 |
+| Folk Dance Night     | 2027-03-12 | 2026-12-02 |            100 |
+| Photography Expo     | 2027-03-22 | 2026-12-02 |            110 |
+| Business Summit      | 2027-04-08 | 2026-12-02 |            127 |
+| Cricket Fan Meet     | 2027-04-18 | 2026-12-02 |            137 |
++----------------------+------------+------------+----------------+
+
+
+    3.
+            SELECT PAYMENT_ID , PAYMENT_DATE , DATE_FORMAT(PAYMENT_DATE , "%D-%M-%Y") AS "DATE FORMAT" FROM PAYMENTS;
++------------+--------------+--------------------+
+| PAYMENT_ID | PAYMENT_DATE | DATE FORMAT        |
++------------+--------------+--------------------+
+|          1 | 2026-11-01   | 1st-November-2026  |
+|          2 | 2026-11-03   | 3rd-November-2026  |
+|          3 | 2026-11-05   | 5th-November-2026  |
+|          4 | 2026-11-06   | 6th-November-2026  |
+|          5 | 2026-11-10   | 10th-November-2026 |
+|          6 | 2026-11-12   | 12th-November-2026 |
+|          7 | 2026-11-15   | 15th-November-2026 |
+|          8 | 2026-11-18   | 18th-November-2026 |
+|          9 | 2026-11-20   | 20th-November-2026 |
+|         10 | 2026-11-22   | 22nd-November-2026 |
+|         11 | 2026-11-23   | 23rd-November-2026 |
+|         12 | 2026-11-24   | 24th-November-2026 |
+|         13 | 2026-11-25   | 25th-November-2026 |
+|         14 | 2026-11-26   | 26th-November-2026 |
+|         15 | 2026-11-27   | 27th-November-2026 |
+|         16 | 2026-11-28   | 28th-November-2026 |
+|         17 | 2026-11-28   | 28th-November-2026 |
+|         18 | 2026-11-29   | 29th-November-2026 |
+|         19 | 2026-11-29   | 29th-November-2026 |
+|         20 | 2026-11-30   | 30th-November-2026 |
+|         21 | 2026-11-30   | 30th-November-2026 |
+|         22 | 2026-12-01   | 1st-December-2026  |
+|         23 | 2026-12-01   | 1st-December-2026  |
+|         24 | 2026-12-02   | 2nd-December-2026  |
+|         25 | 2026-12-02   | 2nd-December-2026  |
++------------+--------------+--------------------+
+
+==============================================================================================
+==============================================================================================
+==============================================================================================
+
+
+10. 
+
+        1. 
+            SELECT ORGE_ID , ORGE_NAME ,UPPER(ORGE_NAME) FROM ORGANIZERS;
++---------+--------------------+--------------------+
+| ORGE_ID | ORGE_NAME          | UPPER(ORGE_NAME)   |
++---------+--------------------+--------------------+
+|       1 | TechSpark Events   | TECHSPARK EVENTS   |
+|       2 | Melody Productions | MELODY PRODUCTIONS |
+|       3 | Creative Hub       | CREATIVE HUB       |
+|       4 | Sports Arena Co    | SPORTS ARENA CO    |
++---------+--------------------+--------------------+
+
+
+        2.
+             SELECT ATTENDEE_ID , NAME , TRIM(NAME) FROM ATTENDEES;
++-------------+---------------+---------------+
+| ATTENDEE_ID | NAME          | TRIM(NAME)    |
++-------------+---------------+---------------+
+|           1 | Rahul Sharma  | Rahul Sharma  |
+|           2 | Priya Patel   | Priya Patel   |
+|           3 | Amit Mehta    | Amit Mehta    |
+|           4 | Neha Joshi    | Neha Joshi    |
+|           5 | Karan Desai   | Karan Desai   |
+|           6 | Sneha Shah    | Sneha Shah    |
+|           7 | Vikram Singh  | Vikram Singh  |
+|           8 | Anjali Verma  | Anjali Verma  |
+|           9 | Rohan Trivedi | Rohan Trivedi |
+|          10 | Pooja Bhatt   | Pooja Bhatt   |
+|          11 | Harsh Parmar  | Harsh Parmar  |
+|          12 | Kajal Solanki | Kajal Solanki |
+|          13 | Nikhil Rathod | Nikhil Rathod |
+|          14 | Divya Modi    | Divya Modi    |
+|          15 | Yash Chauhan  | Yash Chauhan  |
++-------------+---------------+---------------+
+
+        3.
+                SELECT ATTENDEE_ID , NAME ,EMAIL ,REPLACE(EMAIL , "NULL","NOT PROVIDED") AS UPDATED_EMAIL FROM ATTENDEES;
++-------------+---------------+-------------------------+-------------------------+
+| ATTENDEE_ID | NAME          | EMAIL                   | UPDATED_EMAIL           |
++-------------+---------------+-------------------------+-------------------------+
+|           1 | Rahul Sharma  | NULL                    | NOT PROVIDED            |
+|           2 | Priya Patel   | NULL                    | NOT PROVIDED            |
+|           3 | Amit Mehta    | NULL                    | NOT PROVIDED            |
+|           4 | Neha Joshi    | NULL                    | NOT PROVIDED            |
+|           5 | Karan Desai   | karan.desai@gmail.com   | karan.desai@gmail.com   |
+|           6 | Sneha Shah    | sneha.shah@gmail.com    | sneha.shah@gmail.com    |
+|           7 | Vikram Singh  | vikram.singh@gmail.com  | vikram.singh@gmail.com  |
+|           8 | Anjali Verma  | anjali.verma@gmail.com  | anjali.verma@gmail.com  |
+|           9 | Rohan Trivedi | rohan.trivedi@gmail.com | rohan.trivedi@gmail.com |
+|          10 | Pooja Bhatt   | pooja.bhatt@gmail.com   | pooja.bhatt@gmail.com   |
+|          11 | Harsh Parmar  | harsh.parmar@gmail.com  | harsh.parmar@gmail.com  |
+|          12 | Kajal Solanki | kajal.solanki@gmail.com | kajal.solanki@gmail.com |
+|          13 | Nikhil Rathod | nikhil.rathod@gmail.com | nikhil.rathod@gmail.com |
+|          14 | Divya Modi    | divya.modi@gmail.com    | divya.modi@gmail.com    |
+|          15 | Yash Chauhan  | yash.chauhan@gmail.com  | yash.chauhan@gmail.com  |
+
+
+==============================================================================================
+==============================================================================================
+==============================================================================================
+
+
+11. 
+
+        1
+            SELECT EVENT_ID ,EVENT_NAME,EVENT_DATE ,
+    -> (TICKET_PRICE * (TOTAL_SEATS -AVAILABLE_SEATS)) AS "REVENUE",
+    -> RANK() OVER(ORDER BY (TICKET_PRICE * (TOTAL_SEATS -AVAILABLE_SEATS)) DESC ) AS "RANK"
+    -> FROM EVENTS;
++----------+----------------------+------------+---------+------+
+| EVENT_ID | EVENT_NAME           | EVENT_DATE | REVENUE | RANK |
++----------+----------------------+------------+---------+------+
+|       11 | Business Summit      | 2027-04-08 |    7500 |    1 |
+|        1 | Tech Conference 2026 | 2026-12-15 |    4500 |    2 |
+|        2 | Music Festival       | 2026-12-20 |    2000 |    3 |
+|        7 | Comedy Night         | 2027-02-20 |    1600 |    4 |
+|       12 | Cricket Fan Meet     | 2027-04-18 |    1400 |    5 |
+|        8 | AI Workshop          | 2027-03-05 |    1200 |    6 |
+|        9 | Folk Dance Night     | 2027-03-12 |    1200 |    6 |
+|        3 | Startup Meetup       | 2027-01-10 |    1000 |    8 |
+|        6 | City Marathon        | 2027-02-14 |     800 |    9 |
+|        4 | Food Carnival        | 2027-01-25 |     600 |   10 |
+|       10 | Photography Expo     | 2027-03-22 |     350 |   11 |
+|        5 | Art Exhibition       | 2027-02-05 |     250 |   12 |
++----------+----------------------+------------+---------+------+
+
+
+        2. 
+            SELECT TICKET_ID , BOOKING_DATE ,
+    -> COUNT(TICKET_ID) OVER(ORDER BY BOOKING_DATE
+    -> ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS "CUMULATIVE SUM"
+    -> FROM TICKETS;
++-----------+--------------+----------------+
+| TICKET_ID | BOOKING_DATE | CUMULATIVE SUM |
++-----------+--------------+----------------+
+|         1 | 2026-11-01   |              1 |
+|         2 | 2026-11-03   |              2 |
+|         3 | 2026-11-05   |              3 |
+|         4 | 2026-11-06   |              4 |
+|         5 | 2026-11-10   |              5 |
+|         6 | 2026-11-12   |              6 |
+|         7 | 2026-11-15   |              7 |
+|         8 | 2026-11-18   |              8 |
+|         9 | 2026-11-20   |              9 |
+|        10 | 2026-11-22   |             10 |
+|        11 | 2026-11-23   |             11 |
+|        12 | 2026-11-24   |             12 |
+|        13 | 2026-11-25   |             13 |
+|        14 | 2026-11-26   |             14 |
+|        15 | 2026-11-27   |             15 |
+|        16 | 2026-11-28   |             16 |
+|        17 | 2026-11-28   |             17 |
+|        18 | 2026-11-29   |             18 |
+|        19 | 2026-11-29   |             19 |
+|        20 | 2026-11-30   |             20 |
+|        21 | 2026-11-30   |             21 |
+|        22 | 2026-12-01   |             22 |
+|        23 | 2026-12-01   |             23 |
+|        24 | 2026-12-02   |             24 |
+|        25 | 2026-12-02   |             25 |
++-----------+--------------+----------------+
+
+
+        3.
+            SELECT E.EVENT_NAME ,COUNT(T.ATTENDEE_ID) OVER(PARTITION BY E.EVENT_NAME ORDER BY T.BOOKING_DATE
+    -> ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS "RUNNING TOTAL OF ATTENDEE"
+    -> FROM EVENTS AS E
+    -> JOIN
+    -> TICKETS AS T
+    -> ON T.EVENT_ID = E.EVENT_ID
+    -> JOIN
+    -> ATTENDEES AS A
+    -> ON T.ATTENDEE_ID = A.ATTENDEE_ID;
++----------------------+---------------------------+
+| EVENT_NAME           | RUNNING TOTAL OF ATTENDEE |
++----------------------+---------------------------+
+| AI Workshop          |                         1 |
+| AI Workshop          |                         2 |
+| Art Exhibition       |                         1 |
+| Business Summit      |                         1 |
+| Business Summit      |                         2 |
+| Business Summit      |                         3 |
+| City Marathon        |                         1 |
+| City Marathon        |                         2 |
+| Comedy Night         |                         1 |
+| Comedy Night         |                         2 |
+| Cricket Fan Meet     |                         1 |
+| Cricket Fan Meet     |                         2 |
+| Folk Dance Night     |                         1 |
+| Folk Dance Night     |                         2 |
+| Food Carnival        |                         1 |
+| Food Carnival        |                         2 |
+| Music Festival       |                         1 |
+| Music Festival       |                         2 |
+| Photography Expo     |                         1 |
+| Photography Expo     |                         2 |
+| Startup Meetup       |                         1 |
+| Startup Meetup       |                         2 |
+| Tech Conference 2026 |                         1 |
+| Tech Conference 2026 |                         2 |
+| Tech Conference 2026 |                         3 |
++----------------------+---------------------------+
+
+==============================================================================================
+==============================================================================================
+==============================================================================================
+
+
+12.
+
+        1.
+
+            SELECT EVENT_ID ,EVENT_NAME , CASE
+    -> WHEN AVAILABLE_SEATS < TOTAL_SEATS * 0.20 THEN "HIGH DEMAND"
+    -> WHEN AVAILABLE_SEATS BETWEEN TOTAL_SEATS * 0.20 AND TOTAL_SEATS * 0.50 THEN "MODERATE DEMAND"
+    -> ELSE "LOW DEMAND"
+    -> END AS "DEMAND"
+    -> FROM EVENTS;
++----------+----------------------+------------+
+| EVENT_ID | EVENT_NAME           | DEMAND     |
++----------+----------------------+------------+
+|        1 | Tech Conference 2026 | LOW DEMAND |
+|        2 | Music Festival       | LOW DEMAND |
+|        3 | Startup Meetup       | LOW DEMAND |
+|        4 | Food Carnival        | LOW DEMAND |
+|        5 | Art Exhibition       | LOW DEMAND |
+|        6 | City Marathon        | LOW DEMAND |
+|        7 | Comedy Night         | LOW DEMAND |
+|        8 | AI Workshop          | LOW DEMAND |
+|        9 | Folk Dance Night     | LOW DEMAND |
+|       10 | Photography Expo     | LOW DEMAND |
+|       11 | Business Summit      | LOW DEMAND |
+|       12 | Cricket Fan Meet     | LOW DEMAND |
++----------+----------------------+------------+
+
+        2.
+
+             SELECT PAYMENT_ID , AMOUNT_PAID ,
+    -> CASE
+    -> WHEN PAYMENT_STATUS="SUCCESS" THEN "SUCCESSFUL"
+    -> WHEN PAYMENT_STATUS="FAILED" THEN "FAILED"
+    -> ELSE "PENDING"
+    -> END AS "ASSIGN_STATUS"
+    -> FROM PAYMENTS;
++------------+-------------+---------------+
+| PAYMENT_ID | AMOUNT_PAID | ASSIGN_STATUS |
++------------+-------------+---------------+
+|          1 |        1500 | SUCCESSFUL    |
+|          2 |        1500 | SUCCESSFUL    |
+|          3 |        2000 | SUCCESSFUL    |
+|          4 |           0 | FAILED        |
+|          5 |         500 | SUCCESSFUL    |
+|          6 |           0 | PENDING       |
+|          7 |         300 | SUCCESSFUL    |
+|          8 |         300 | SUCCESSFUL    |
+|          9 |         250 | SUCCESSFUL    |
+|         10 |        1500 | SUCCESSFUL    |
+|         11 |         400 | SUCCESSFUL    |
+|         12 |         400 | SUCCESSFUL    |
+|         13 |         800 | SUCCESSFUL    |
+|         14 |           0 | PENDING       |
+|         15 |        1200 | SUCCESSFUL    |
+|         16 |           0 | FAILED        |
+|         17 |         600 | SUCCESSFUL    |
+|         18 |         600 | SUCCESSFUL    |
+|         19 |         350 | SUCCESSFUL    |
+|         20 |        2500 | SUCCESSFUL    |
+|         21 |        2500 | SUCCESSFUL    |
+|         22 |           0 | PENDING       |
+|         23 |         700 | SUCCESSFUL    |
+|         24 |         700 | SUCCESSFUL    |
+|         25 |           0 | FAILED        |
++------------+-------------+---------------+
+
+
+==============================================================================================
+            
